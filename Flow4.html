@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flow 4 | PreMatch</title>
+<style>
+:root{color-scheme:light;--page-navy:#060a2a;--navy:#081433;--white:#fff;--ink:#183060;--muted:#526488;--on-navy:#99accc;--blue:#124189;--action:#0b52b1;--soft:#f8f9fa;--grey:#f3f3f3;--border:#e4e4e4;--gold:#fce1a4;--line:#2e4068;font-family:"SF Pro Text","SF Pro",-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-size:12px;color:var(--ink);background:#edf0f4}
+*{box-sizing:border-box}body{margin:0}button{border:0;color:inherit;background:none;font:inherit;padding:0}button:not(:disabled){cursor:pointer}button:focus-visible,[tabindex]:focus-visible{outline:2px solid #1890ff;outline-offset:-2px}button[hidden],[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1{font-size:18px;line-height:22px;font-weight:600;letter-spacing:.16px}h2{font-size:16px;line-height:20px;font-weight:600;letter-spacing:.15px}small{font-size:10px}
+.prototype{width:min(100%,375px);height:min(100dvh,825px);position:relative;margin:0 auto;background:var(--soft);overflow:hidden;isolation:isolate}
+.page{height:100%;display:flex;flex-direction:column}.masthead,.page-nav,.event{color:white;background:var(--page-navy)}
+.masthead{height:52px;flex:none;display:flex;align-items:center;gap:4px;padding-right:16px}.top-menu{width:48px;display:grid;place-items:center}.wordmark{width:97px;height:20px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:bold;white-space:nowrap}.wordmark i{font-family:Georgia,serif;color:var(--gold)}.utility{margin-left:auto;display:flex;align-items:center;gap:4px}.deposit,.balance{height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;padding:0 12px;white-space:nowrap}.deposit{background:var(--gold);color:var(--ink)}.balance{border:1px solid var(--gold);gap:5px}.search{margin-left:4px}.icon{display:inline-grid;place-items:center;vertical-align:middle;line-height:1}.icon img,.wordmark img{display:block;max-width:100%;max-height:100%}
+.page-scroll,.modal-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}.page-scroll::-webkit-scrollbar,.modal-scroll::-webkit-scrollbar,.categories::-webkit-scrollbar,.pitch-window::-webkit-scrollbar{display:none}
+.event{height:251px}.breadcrumb{height:44px;padding:8px 12px 0;display:flex;align-items:center;gap:8px;color:var(--on-navy);letter-spacing:.08px}.breadcrumb .icon{font-size:20px}.league{height:30px;display:flex;justify-content:center;align-items:center;gap:6px;font-size:16px;font-weight:600}.chevron{width:7px;height:7px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg) translateY(-2px)}
+.match{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;text-align:center}.team{display:grid;justify-items:center;gap:8px;font-size:14px;line-height:18px;font-weight:600;letter-spacing:.12px}.crest{width:35px;height:35px;display:grid;place-items:center;border:2px solid #fce1a4;border-radius:50%;font-size:8px;line-height:1;color:white;background:linear-gradient(#464646,#000)}.crest.away{background:linear-gradient(#174195,#102d69)}.time{font-size:12px;line-height:18px;padding-top:2px;color:white;white-space:nowrap}.channel{color:var(--on-navy)}.versus{display:block;margin-top:5px;color:white;font-weight:600}.match.page-match{height:75px;padding-inline:24px}.page-match .team{gap:8px}.form{height:2px;width:44px;margin-top:-4px;background:repeating-linear-gradient(90deg,#00b26b 0 8px,#090b28 8px 9px,#00b26b 9px 17px,#090b28 17px 18px,#ff505a 18px 26px,#090b28 26px 27px,#ff505a 27px 35px,#090b28 35px 36px,#a6afbd 36px 44px)}.form.away{background:linear-gradient(90deg,#00b26b 0 20%,#90a0bd 20% 40%,#ff505a 40% 60%,#00b26b 60% 80%,#90a0bd 80%)}
+.stats-trigger{height:32px;display:flex;align-items:center;gap:8px;padding:0 16px;margin:8px auto 12px;border-radius:24px;background:#282b47;color:#fff;font-weight:600}.pulse{width:16px;height:14px}.categories{height:50px;display:flex;align-items:stretch;overflow:auto;scrollbar-width:none;color:var(--on-navy)}.categories>span{display:grid;place-items:center;padding:0 12px;position:relative;font-size:14px;white-space:nowrap}.categories .current{color:white;font-weight:600}.current:after,.stats-tabs [aria-selected=true]:after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:6px solid white}
+.markets{display:grid;gap:8px;padding:12px 11px 18px;background:var(--soft)}.builder,.market{background:white;border:1px solid #eaebed;border-radius:6px}.builder{min-height:78px;display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:8px;padding:12px;margin-bottom:3px;box-shadow:0 0 7px #0b183b20}.builder-icon{width:48px;height:48px;border-radius:5px;background:var(--page-navy);color:#1890ff;font-size:31px}.builder p{color:#57749e;line-height:16px}.builder .view{display:grid;place-items:center;background:var(--action);color:white;height:36px;width:60px;border-radius:4px}
+.market{padding:0 12px 14px}.market summary,.fixture-group summary,.player-markets summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer}.market summary::-webkit-details-marker,.fixture-group summary::-webkit-details-marker,.player-markets summary::-webkit-details-marker{display:none}.market summary{min-height:48px;padding:9px 0 3px}.market summary:after,.fixture-group summary:after,.player-markets summary:after{content:"";width:14px;height:2px;background:currentColor;flex:none}.market:not([open]) summary:after,.fixture-group:not([open]) summary:after,.player-markets:not([open]) summary:after{content:"+";width:auto;height:auto;background:none;font-size:18px}.choices{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;text-align:center;line-height:16px}.choice span,.choice strong{display:grid;place-items:center}.choice span{height:27px}.choice strong,.fixture-price{height:44px;background:var(--grey);border-right:1px solid white;font-weight:600}.choice:first-child strong,.fixture-price:first-child{border-radius:4px 0 0 4px}.choice:last-child strong,.fixture-price:last-child{border:0;border-radius:0 4px 4px 0}.page-nav{margin-top:auto;flex:none;height:58px;display:grid;grid-template-columns:repeat(5,1fr);font-size:10px}.page-nav>span{display:grid;align-content:center;justify-items:center;gap:4px}.page-nav .icon{font-size:18px;width:18px;height:18px;color:white}
+.backdrop{position:absolute;inset:0;background:#0008;z-index:1}.stats-modal{--stats-tabs-height:50px;--team-switch-height:64px;--h2h-nav-height:48px;position:absolute;z-index:2;inset:auto 0 0;height:min(750px,100%);background:white;border-radius:12px 12px 0 0;overflow:hidden;display:flex;flex-direction:column}.stats-modal.entering{animation:slide-in .3s linear both}@keyframes slide-in{from{transform:translateY(100%)}to{transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.stats-modal.entering{animation:none}}
+.stats-header,.offers-summary,.stats-tabs{background:var(--navy);color:white}.stats-header{flex:none}.offers-summary{padding-bottom:25px}.modal-title{height:62px;padding:0 22px;display:flex;align-items:center;justify-content:space-between}.close{width:30px;height:30px;border-radius:50%;background:#00143c;color:var(--on-navy);display:grid;place-items:center;position:relative}.close:before,.close:after{content:"";width:14px;height:1.5px;background:currentColor;position:absolute;transform:rotate(45deg);border-radius:1px}.close:after{transform:rotate(-45deg)}.offers-summary .match{padding:0 21px;grid-template-columns:1fr 1fr 1fr;height:73px}.offers-summary .time{padding-top:8px}.offers-summary .market-period{text-align:center;margin:2px 0 12px;line-height:16px;font-weight:600}.modal-prices{margin:0 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px}.modal-price{height:44px;background:var(--blue);border-radius:4px;display:grid;place-content:center;text-align:center;font-size:12px;line-height:14px}.modal-price small{color:var(--on-navy);line-height:12px}.modal-price strong{font-weight:600}
+.stats-tabs{position:sticky;top:0;z-index:3;height:var(--stats-tabs-height);padding-inline:4px;display:grid;grid-template-columns:repeat(4,1fr)}.stats-tabs button{position:relative;color:var(--on-navy);font-size:14px;letter-spacing:.1px}.stats-tabs [aria-selected=true]{color:white;font-weight:600}
+.modal-scroll{flex:1;scroll-padding-top:var(--stats-tabs-height)}
+.modal-scroll:has(#lineups:not([hidden])){scroll-padding-top:calc(var(--stats-tabs-height) + var(--team-switch-height))}
+.panel-title{height:41px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}.panel-title strong{color:#f05b13;font-weight:600;font-size:12px}
+.league-table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:calc(100% - 12px);margin:6px;font-size:12px;line-height:16px}.league-table th{height:40px;color:white;background:#172e5c;font-weight:400;text-align:center}.league-table th:first-child{text-align:left;padding-left:22px;border-radius:8px 0 0 0}.league-table th:last-child{border-radius:0 8px 0 0}.league-table td{height:49px;text-align:center;border-bottom:1px solid var(--border);padding:0}.league-table td:first-child{text-align:left}.table-team{display:flex;align-items:center;padding-right:4px}.rank{flex:none;width:26px;padding-left:8px}.league-table .featured td{background:var(--grey)}.league-table .featured td:first-child{box-shadow:inset 4px 0 #1890ff;padding-left:12px}
+.comparison{padding:0 12px;font-size:12px}.compare-labels,.legend,.results,.league-position{display:flex;justify-content:space-between;align-items:center}.compare-labels{height:40px}.win-bar{display:flex;gap:3px;height:7px;border-radius:5px;overflow:hidden}.win-bar>*{background:var(--blue)}.win-bar .draw{background:#b5b7bb}.legend{height:53px;border-bottom:1px solid var(--border)}.legend>span{display:flex;gap:5px;align-items:center;font-size:10px;line-height:14px}.legend b{display:grid;place-items:center;color:white;background:var(--blue);height:26px;width:26px;border-radius:2px;font-size:12px}.legend .draw b{background:#b5b7bb}.results{height:42px;padding-top:8px}.form-chips{display:flex;gap:2px}.form-chips b{width:20px;height:20px;display:grid;place-items:center;border-radius:2px;color:white;font-size:12px;background:#a2acc0}.form-chips .lost{background:#f83d49}.form-chips .won{background:#23985d}.recent-order{height:23px;font-size:10px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:6px}.recent-order b{color:#7989af;font-size:15px;line-height:12px}.league-position{height:44px;border-bottom:1px solid var(--border)}.league-position b{font-size:14px}.fixture-group summary{height:45px;padding:0 12px;border-bottom:1px solid var(--border)}.fixture-group:first-of-type summary{margin-top:4px}.fixture{min-height:63px;display:grid;grid-template-columns:46% 1fr;gap:8px;padding:10px 12px 6px;border-bottom:1px solid #ebebeb;line-height:16px}.fixture time,.fixture small{display:block;color:#58739e;font-size:10px;line-height:12px}.fixture .boost{margin-top:8px;border-radius:3px;background:var(--gold);font-size:10px;font-weight:600;padding:1px 8px;display:inline-block}.fixture-prices{display:grid;grid-template-columns:repeat(3,1fr);height:44px}.fixture-price{display:grid;place-items:center}
+.probability{padding:24px 12px 18px}.probability-labels{display:flex;justify-content:space-between;line-height:16px;margin-bottom:4px}.probability-bar{display:grid;grid-template-columns:106fr 56fr 184fr;gap:3px;height:26px;text-align:center;align-items:stretch}.probability-bar b{display:grid;place-items:center;background:var(--blue);color:white;border-radius:2px;font-size:10px;font-weight:600}.probability-bar .draw{background:var(--border);color:var(--ink)}.season-title{height:53px;padding:12px;border-bottom:1px solid var(--border)}.season-title p{color:#57749e;font-size:10px;line-height:16px}.segments{height:48px;background:var(--soft);display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px;color:#45618c}.segments button,.segments span{border-radius:8px;display:grid;place-items:center;line-height:16px;text-align:center}.segments button{font-weight:600}.segments [aria-pressed=true],.segments .selected{color:var(--action);background:white;box-shadow:0 1px 5px #23355816}.team-switch{position:sticky;top:var(--stats-tabs-height);z-index:2;height:var(--team-switch-height)}.stats-list{padding:12px 24px 8px}.stat-row{height:56px;display:grid;align-content:center;gap:5px}.stat-labels,.stat-bars{display:flex;justify-content:space-between;align-items:center}.stat-bars{gap:12px}.stat-bars span{display:block;position:relative;height:8px;border-radius:8px;background:#d3d1d6;width:50%;overflow:hidden}.stat-bars i{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:8px}.stat-bars span:first-child i{right:0;left:auto}.stat-bars .less{background:#b5b7bb}
+.pitch-window{overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;cursor:grab}.pitch-window.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}.pitch{height:400px;width:676px;position:relative;background:var(--ink);overflow:hidden}.snap-end{position:absolute;right:0;width:1px;height:1px;scroll-snap-align:end}.snap-start{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}.pitch .field-line,.pitch .circle,.pitch .area{position:absolute;border:2px solid var(--line);pointer-events:none}.pitch .field-line{height:100%;left:336px;border-width:0 0 0 2px}.pitch .circle{width:94px;height:94px;border-radius:50%;top:153px;left:290px}.pitch .area{top:108px;width:64px;height:184px}.pitch .area.left{left:0;border-left:0}.pitch .area.right{right:0;border-right:0}.pitch .area.goal{top:154px;height:92px;width:24px}.pitch .area.arc{top:172px;left:63px;width:28px;height:56px;border-radius:0 32px 32px 0;border-left:0}.pitch .area.arc.right{left:auto;right:63px;transform:rotate(180deg);border-right:2px solid var(--line)}
+.player{position:absolute;width:58px;display:grid;justify-items:center;gap:5px;color:white}.pitch-window.dragging .player{cursor:grabbing}.player em{display:grid;place-items:center;border-radius:50%;height:24px;width:24px;background:#b62d35;border:1px solid #f7a6b2;font-style:normal;font-size:12px;font-weight:600}.player.away em{background:#285fab;border-color:#75a6fc}.player span{width:58px;height:18px;border-radius:5px;background:var(--blue);display:grid;place-items:center;font-size:12px;white-space:nowrap;overflow:hidden}.pitch-note{height:26px;display:flex;justify-content:center;align-items:center;background:#f8f9fa}.pitch-note button{width:20px;height:100%;display:grid;place-items:center}.pitch-note button::after{content:"";height:2px;width:16px;border-radius:2px;background:#a8b5c9}.pitch-note button[aria-pressed=true]::after{background:var(--blue)}.player-markets summary{height:41px;padding:0 12px;background:var(--soft)}.player-market-row{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border);min-height:62px}.player-market-row p{line-height:17px}.player-market-row small{color:var(--muted)}.player-market-row strong{background:var(--grey);border-radius:4px;padding:11px 13px}
+.player-market-slider{display:flex;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;padding:6px;border-bottom:1px solid var(--border);scrollbar-width:none;cursor:grab;user-select:none}
+.player-market-slider::-webkit-scrollbar{display:none}
+.player-market-slider button{flex:none;min-height:32px;padding:0 11px;border:1px solid transparent;border-radius:6px;color:#57749e;white-space:nowrap}
+.player-market-slider button[aria-pressed=true]{color:var(--action);border-color:var(--action);font-weight:600}
+.player-market-slider.dragging,.player-market-slider.dragging button{cursor:grabbing}
+.show-more-players{display:block;width:100%;min-height:44px;color:var(--action);font-weight:600}
+.season-market-slider{display:flex;align-items:flex-start;gap:6px;padding:10px 12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:12px;scrollbar-width:none;cursor:grab;user-select:none}
+.season-market-slider::-webkit-scrollbar{display:none}
+.season-market-slider.dragging{scroll-snap-type:none}
+.season-market-slider.dragging,.season-market-slider.dragging .season-market-more{cursor:grabbing}
+.season-market-slider .season-market{flex:0 0 calc(100% - 42px);min-width:0;margin:0;scroll-snap-align:start;border:0;border-radius:9px;box-shadow:0 2px 12px #0b183b1a}
+.season-market-slider .season-market:last-child{scroll-snap-align:end}
+.season-market-header{min-height:41px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.season-market-header h2{font-size:14px;line-height:18px}
+.season-market-more{flex:none;min-height:32px;color:var(--action);font-weight:600;white-space:nowrap}
+.season-market-extra .choices{margin-top:8px}
+.season-market-pages{background:white}
+.season-market-pages button{width:36px}
+.season-market-pages button::after{width:32px}
+.fixture-result{grid-template-columns:1fr}
+.fixture-result-team{display:flex;align-items:center;gap:5px}
+.fixture-score{display:grid;place-items:center;min-width:16px;padding-inline:2px;background:var(--muted);color:white;font-size:10px;font-weight:600}
+.fixture-result-team:first-of-type .fixture-score{border-radius:3px 3px 0 0}
+.fixture-result-team:last-of-type .fixture-score{border-radius:0 0 3px 3px}
+.recent-fixtures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.substitute-title{padding:10px 12px;background:var(--soft);border-bottom:1px solid var(--border)}
+.substitute-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.substitute-column + .substitute-column{border-inline-start:1px solid var(--border)}
+.substitute-column h3{padding:8px 12px;border-bottom:1px solid var(--border);font-size:12px;line-height:16px}
+.substitute-list{margin:0;padding:0;list-style:none}
+.substitute-list li{padding:12px;border-bottom:1px solid var(--border);line-height:16px}
+.player-form{position:relative;display:inline-flex}
+.player-form-button{display:inline-flex;align-items:center;gap:5px;min-height:20px;padding:2px 5px;border-radius:4px;background:var(--grey);color:#57749e;font-size:10px;line-height:14px}
+.player-form-icon{display:grid;grid-template-columns:repeat(3,2px);align-items:end;gap:1px;height:10px;color:var(--ink)}
+.player-form-icon i{height:5px;background:currentColor;border-radius:.5px}
+.player-form-icon i:nth-child(2){height:10px}
+.player-form-icon i:nth-child(3){height:7px}
+.player-form-tooltip{position:absolute;z-index:1;bottom:calc(100% + 22px);left:0;width:min(244px,calc(100vw - 32px));padding:8px 10px;border-radius:6px;background:var(--navy);color:white;font-size:12px;line-height:16px;box-shadow:0 2px 8px #0b183b32}
+.player-form-tooltip.below{top:calc(100% + 6px);bottom:auto}
+.player-market-row[aria-current=true]{background:var(--grey);box-shadow:inset 4px 0 #1890ff}
+.player-market-row[aria-current=true] > strong,.player-market-row[aria-current=true] .player-form-button{background:white}
+.substitute-column + .substitute-column .player-form-tooltip{left:auto;right:0;width:min(244px,calc(50vw + 70px))}
+.modal-scroll:has(#h2h:not([hidden])){scroll-padding-top:calc(var(--stats-tabs-height) + var(--h2h-nav-height))}
+.h2h-nav{position:sticky;top:var(--stats-tabs-height);z-index:2;height:var(--h2h-nav-height);grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.h2h-nav [aria-current=location]{color:var(--action);background:white;box-shadow:0 1px 6px #171f331a}
+#h2h .fixture-group:first-of-type summary{margin-top:0}
+#h2h .fixture-group summary{align-items:flex-end;padding-bottom:9px}
+#h2h .fixture-group summary::after{align-self:center;transform:translateY(4px)}
+#h2h .fixture-group[open] summary::after{width:14px;height:14px;background:url("flow4-assets/minus.svg") center no-repeat}
+#h2h .comparison{padding:12px 12px 6px}
+#h2h .compare-labels{height:16px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto 1fr}
+#h2h .compare-labels strong:last-child{text-align:right}
+#h2h .legend{height:53px;align-items:end;padding-bottom:8px}
+#h2h .legend>span{font-size:11px}
+#h2h .fixture{position:relative;border-bottom:0;padding-top:8px;padding-bottom:9px}
+#h2h .fixture::after{content:"";position:absolute;inset:auto 8px 0;height:1px;background:var(--border)}
+#h2h .fixture-result-team{gap:6px}
+#h2h .fixture-score{min-width:18px;background:#9ba9c1;font-size:11px}
+#h2h .fixture-result small{margin-bottom:2px}
+#h2h-upcoming .fixture{min-height:89px;align-items:start}
+#h2h-upcoming .boost{margin-top:8px;display:inline-flex;align-items:center;gap:2px;padding:3px 6px 3px 8px;border-radius:4px;line-height:12px;background:linear-gradient(110deg,#dcc58e,var(--gold))}
+#h2h .recent-fixtures{grid-template-columns:56.53% minmax(0,1fr)}
+#h2h .recent-comparison{padding-top:6px}
+#h2h .recent-comparison strong{line-height:16px}
+#h2h .form-chips{margin:8px 0 9px}
+#h2h .recent-order{height:auto;min-height:20px}
+#h2h .recent-order img{transform:scaleX(-1)}
+@media(max-width:350px){.masthead{padding-right:10px}.top-menu{width:36px}.deposit,.balance{padding-inline:7px}.offers-summary .match{padding-inline:15px}.league-table{font-size:11px}.rank{width:20px}.league-table .featured td:first-child{padding-left:5px}}
+</style>
+</head>
+<body>
+<main class="prototype" aria-label="PreMatch Flow 4">
+  <div class="page" id="match-page">
+    <header class="masthead">
+      <span class="top-menu"><span class="icon" data-art="menu" aria-hidden="true">☰</span></span>
+      <span class="wordmark" data-art="wordmark" aria-label="William Hill"><i>William</i>HILL</span>
+      <div class="utility">
+        <span class="deposit">Deposit</span>
+        <span class="balance"><span class="icon" data-art="account" aria-hidden="true">♟</span>£31.88</span>
+        <span class="icon search" data-art="search" aria-label="Search">⌕</span>
+      </div>
+    </header>
+    <div id="page-scroll" class="page-scroll">
+      <section class="event" aria-label="Newcastle versus Ipswich">
+        <p class="breadcrumb"><span class="icon" aria-hidden="true">←</span>Home | Premier League | Newcastle v Ipswich</p>
+        <div class="league">Premier League <span class="chevron" aria-hidden="true"></span></div>
+        <div class="match page-match">
+          <div class="team"><span class="crest" aria-hidden="true">NEW</span>Newcastle<span class="form" aria-hidden="true"></span></div>
+          <div class="time">Today 20:45<br><span class="channel">Sport TV</span><span class="versus">v</span></div>
+          <div class="team"><span class="crest away" aria-hidden="true">IPS</span>Ipswich<span class="form away" aria-hidden="true"></span></div>
+        </div>
+        <button type="button" class="stats-trigger" id="open-stats" aria-haspopup="dialog">
+          <svg class="pulse" viewBox="0 0 18 15" fill="none" aria-hidden="true"><path d="M1 8h3l2-5a.7.7 0 0 1 1.3 0l3 9a.7.7 0 0 0 1.3 0l2.1-4H17" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>Advanced Stats
+        </button>
+        <nav class="categories" aria-label="Market categories"><span class="current">All</span><span>Popular</span><span>YourOdds</span><span>Corners</span><span>Minutes</span><span>Players</span><span>BetBuilder Hub</span></nav>
+      </section>
+      <div class="markets" id="markets">
+        <article class="builder"><span class="icon builder-icon" data-art="builder" aria-hidden="true">◈</span><div><h2>Bet Builder</h2><p>Create your own acca within a match.</p></div><span class="view">View</span></article>
+      </div>
+    </div>
+    <nav class="page-nav" aria-label="Sportsbook navigation">
+      <span><span class="icon" data-art="home" aria-hidden="true">⚿</span>Home</span>
+      <span><span class="icon" data-art="betslip" aria-hidden="true">▤</span>Betslip</span>
+      <span><span class="icon" data-art="bets" aria-hidden="true">▱</span>My Bets</span>
+      <span><span class="icon" data-art="games" aria-hidden="true">❖</span>Games</span>
+      <span><span class="icon" data-art="roulette" aria-hidden="true">◉</span>Roulette</span>
+    </nav>
+  </div>
+  <div class="backdrop" hidden aria-hidden="true"></div>
+  <section class="stats-modal" id="stats-modal" role="dialog" aria-modal="true" aria-labelledby="offers-title" hidden>
+    <header class="stats-header">
+      <div class="modal-title"><h1 id="offers-title">Available offers</h1><button type="button" class="close" aria-label="Close"></button></div>
+    </header>
+    <div class="modal-scroll">
+      <div class="offers-summary">
+        <div class="match">
+          <div class="team"><span class="crest" aria-hidden="true">NEW</span>Newcastle</div>
+          <div class="time">Today 20:45<br><span class="channel">Sport TV</span></div>
+          <div class="team"><span class="crest away" aria-hidden="true">IPS</span>Ipswich</div>
+        </div>
+        <p class="market-period">90 minutes</p>
+        <div class="modal-prices"><span class="modal-price"><small>Home</small><strong>XXX/X</strong></span><span class="modal-price"><small>Draw</small><strong>XXX/X</strong></span><span class="modal-price"><small>Away</small><strong>XXX/X</strong></span></div>
+      </div>
+      <div class="stats-tabs" role="tablist" aria-label="Advanced Stats">
+        <button type="button" role="tab" id="tab-h2h" aria-controls="h2h">H2H</button>
+        <button type="button" role="tab" id="tab-season" aria-controls="season">Season</button>
+        <button type="button" role="tab" id="tab-table" aria-controls="table">Table</button>
+        <button type="button" role="tab" id="tab-lineups" aria-controls="lineups">Liene-Ups</button>
+      </div>
+      <section id="h2h" role="tabpanel" aria-labelledby="tab-h2h" hidden>
+        <nav class="segments h2h-nav" aria-label="Head to head sections">
+          <button type="button" aria-controls="h2h-meetings" aria-current="location">H2H</button>
+          <button type="button" aria-controls="h2h-upcoming">Coming Up</button>
+          <button type="button" aria-controls="h2h-recent">Recent form</button>
+        </nav>
+        <details class="fixture-group" id="h2h-meetings" open>
+          <summary><h2>H2H - Last 5 meetings</h2></summary>
+          <div class="comparison">
+            <div class="compare-labels"><strong>Newcastle</strong><span>H2H</span><strong>Ipswich</strong></div>
+            <div class="win-bar" aria-hidden="true"><i style="flex:263"></i><i class="draw" style="flex:41"></i><i style="flex:41"></i></div>
+            <div class="legend"><span><b>4</b><span>Win<br>80%</span></span><span class="draw"><b>0</b><span>Draw<br>0%</span></span><span><b>1</b><span>Win<br>20%</span></span></div>
+          </div>
+          <div id="h2h-meeting-fixtures"></div>
+        </details>
+        <details class="fixture-group" id="h2h-upcoming" open>
+          <summary><h2>Coming Up</h2></summary>
+          <div id="h2h-upcoming-fixtures"></div>
+        </details>
+        <details class="fixture-group" id="h2h-recent" open>
+          <summary><h2>Recent form</h2></summary>
+          <div class="comparison recent-comparison">
+            <div class="recent-fixtures">
+              <div><strong>Newcastle</strong><div class="form-chips"></div></div>
+              <div><strong>Ipswich</strong><div class="form-chips"></div></div>
+            </div>
+            <p class="recent-order">Most recent first <img src="flow4-assets/arrow.svg" alt=""></p>
+          </div>
+          <div id="h2h-recent-fixtures" class="recent-fixtures"></div>
+        </details>
+      </section>
+      <section id="season" role="tabpanel" aria-labelledby="tab-season" hidden>
+        <div class="panel-title"><h2>Win probability</h2></div>
+        <div class="probability"><div class="probability-labels"><span>Newcastle</span><span>Draw</span><span>Ipswich</span></div><div class="probability-bar"><b>32%</b><b class="draw">27%</b><b>41%</b></div></div>
+        <div class="season-title"><h2>Season Statistics</h2><p>Premier League · 2026/27 · <span id="season-match-count"></span> matches played</p></div>
+        <div class="segments" role="group" aria-label="Season statistics display">
+          <button type="button" data-season-mode="per-match" aria-pressed="true">Per Match</button>
+          <button type="button" data-season-mode="totals" aria-pressed="false">Totals</button>
+        </div>
+        <div class="stats-list"></div>
+        <div id="season-markets" class="season-market-slider" role="group" aria-label="Season market cards"></div>
+        <div class="pitch-note season-market-pages" role="group" aria-label="Season market pages"></div>
+      </section>
+      <section id="table" role="tabpanel" aria-labelledby="tab-table" hidden>
+        <div class="panel-title"><h2 id="standings-title">Premier League · 2026/27</h2></div>
+        <table class="league-table" aria-labelledby="standings-title">
+          <colgroup><col style="width:38%"><col style="width:9%"><col style="width:6.5%"><col style="width:6.5%"><col style="width:7.5%"><col style="width:12%"><col style="width:9.5%"><col style="width:11%"></colgroup>
+          <thead><tr><th scope="col">Team</th><th scope="col">P</th><th scope="col">W</th><th scope="col">D</th><th scope="col">L</th><th scope="col">GF/GA</th><th scope="col">GD</th><th scope="col">PTS</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+      <section id="lineups" role="tabpanel" aria-labelledby="tab-lineups" hidden>
+        <div class="panel-title"><h2>Liene-Up</h2><strong>Usual Line-Up</strong></div>
+        <div class="segments team-switch" aria-label="Lineup team">
+          <button type="button" aria-pressed="true" data-team="home">Newcastle<br>4-2-1-3</button>
+          <button type="button" aria-pressed="false" data-team="away">Ipswich<br>4-2-1-3</button>
+        </div>
+        <div class="pitch-window" tabindex="0" aria-label="Lineup pitch, scroll for both teams">
+          <div class="pitch"><div class="snap-start"></div><div class="snap-end"></div><div class="field-line"></div><div class="circle"></div><div class="area left"></div><div class="area left goal"></div><div class="area arc"></div><div class="area right"></div><div class="area right goal"></div><div class="area arc right"></div></div>
+        </div>
+        <div class="pitch-note" role="group" aria-label="Pitch pages">
+          <button type="button" data-team="home" aria-label="Show Newcastle on the pitch" aria-pressed="true"></button>
+          <button type="button" data-team="away" aria-label="Show Ipswich on the pitch" aria-pressed="false"></button>
+        </div>
+        <div id="lineup-markets">
+          <section aria-labelledby="substitutes-heading">
+            <h2 id="substitutes-heading" class="substitute-title">Substitutes</h2>
+            <div class="substitute-columns"></div>
+          </section>
+          <details class="player-markets" id="starting-eleven" open>
+            <summary><h2 id="starting-heading"></h2></summary>
+            <div class="player-market-slider" role="group"></div>
+            <div class="player-market-rows" id="starting-player-rows"></div>
+            <button type="button" class="show-more-players" aria-controls="starting-player-rows" aria-expanded="false">Show More</button>
+          </details>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+<script id="artwork" type="application/json">{"menu":"data:image/svg+xml,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cpath%20d%3D%22M18.4516%2014.9732C18.992%2014.9732%2019.4369%2015.3771%2019.4938%2015.9033L19.5%2016.0179C19.5%2016.5948%2019.032%2017.0625%2018.4579%2017.0625H1.04498C0.467854%2017.0625%200%2016.5988%200%2016.0179C0%2015.4409%200.462792%2014.9732%201.0484%2014.9732H18.4516ZM18.4516%208.70536C18.992%208.70536%2019.4369%209.10927%2019.4938%209.63547L19.5%209.75C19.5%2010.3269%2019.0372%2010.7946%2018.4516%2010.7946H1.0484C0.469387%2010.7946%200%2010.331%200%209.75C0%209.17306%200.462792%208.70536%201.0484%208.70536H18.4516ZM18.4516%202.4375C18.992%202.4375%2019.4369%202.84142%2019.4938%203.36762L19.5%203.48214C19.5%204.05908%2019.0372%204.52679%2018.4516%204.52679H1.0484C0.469387%204.52679%200%204.06311%200%203.48214C0%202.9052%200.462792%202.4375%201.0484%202.4375H18.4516Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E%0A","wordmark":"data:image/svg+xml,%3Csvg%20width%3D%2297%22%20height%3D%2220%22%20viewBox%3D%220%200%2097%2020%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cg%20clip-path%3D%22url(%23clip0_2705_863)%22%3E%0A%3Cpath%20d%3D%22M89.8257%2017.2089H96.9964V12.6527H94.1066V2.4502H89.8257V17.2089Z%22%20fill%3D%22white%22%2F%3E%0A%3Cpath%20d%3D%22M80.068%202.4502H75.8677V17.2089H80.068V2.4502Z%22%20fill%3D%22white%22%2F%3E%0A%3Cpath%20d%3D%22M81.6201%2017.2089H88.7909V12.6527H85.9011V2.4502H81.6201V17.2089Z%22%20fill%3D%22white%22%2F%3E%0A%3Cpath%20d%3D%22M70.1115%202.4502V7.64426H68.0416V2.4502H63.8413V17.2089H68.0416V11.3635H70.1115V17.2089H74.3152V2.4502H70.1115Z%22%20fill%3D%22white%22%2F%3E%0A%3Cpath%20d%3D%22M37.2247%2017.2055C38.0211%2017.2055%2038.8645%2016.76%2040.1851%2015.3223C39.8356%2016.4765%2040.2489%2017.2055%2041.1965%2017.2055C42.2617%2017.2055%2043.1488%2016.0783%2044.0998%2014.9106L48.0951%2010.0135C48.9587%208.95376%2049.5971%208.3024%2050.286%208.3024C50.9311%208.3024%2050.8169%209.08201%2049.9399%2010.189C49.1805%2011.1509%2044.4862%2017.0672%2044.4862%2017.0672H46.462L51.3008%2010.756C52.749%208.85926%2053.7437%208.3024%2054.2847%208.3024C54.5703%208.3024%2054.6375%208.51164%2054.6375%208.72764C54.6375%209.31488%2054.1973%209.83125%2052.8566%2011.5221L48.4513%2017.0672H50.3834L55.1986%2010.7864C57.0132%208.41714%2057.6281%208.3024%2058.0246%208.3024C58.3001%208.3024%2058.3741%208.51839%2058.3741%208.71752C58.3741%2010.1552%2054.3519%2013.0948%2054.3519%2015.7577C54.3519%2016.544%2054.9433%2017.219%2056.0555%2017.219C59.1604%2017.219%2062.3761%2010.4421%2062.3761%206.80392C62.3761%203.7597%2060.6053%202.2646%2058.5589%202.2646C55.6287%202.2646%2054.5636%203.89133%2054.5636%205.07931C54.5636%206.11205%2055.1045%206.65879%2056.0992%206.65879C57.497%206.65879%2058.4682%205.05231%2058.4682%204.58994C58.4682%204.51232%2058.4379%204.49882%2058.3942%204.47857C57.86%205.74755%2056.9896%206.16267%2056.3075%206.16267C55.5447%206.16267%2055.1415%205.74418%2055.1415%204.99494C55.1415%204.15457%2056.0421%202.64934%2058.3774%202.64934C60.5381%202.64934%2061.8183%204.03982%2061.8183%206.80054C61.8183%2011.593%2058.6294%2016.6115%2056.2873%2016.6115C55.7396%2016.6115%2055.5851%2016.3213%2055.5851%2016.0074C55.5851%2015.2143%2056.825%2014.0263%2057.87%2012.4401C58.6933%2011.188%2059.5165%209.97638%2059.5165%208.88626C59.5165%207.96153%2059.1133%207.57003%2058.4413%207.57003C57.739%207.57003%2056.9325%208.0729%2055.5683%209.55788C55.8035%208.66352%2055.8908%207.57003%2054.7551%207.57003C54.157%207.57003%2053.1187%207.99528%2051.6233%209.70638C52.0568%208.33277%2051.6603%207.57003%2050.7262%207.57003C49.7954%207.57003%2049.1603%208.2484%2048.4479%209.12589L44.913%2013.4593C43.6125%2015.0557%2042.423%2016.7567%2041.6569%2016.7567C41.1629%2016.7567%2040.9411%2015.9771%2041.7745%2014.9274L47.4902%207.7084H45.3834L44.923%208.3429C44.8323%207.85353%2044.4526%207.6139%2044.0023%207.6139C42.4902%207.6139%2040.6018%208.70064%2039.2005%2010.108C38.0278%2011.2859%2036.9996%2012.997%2036.4922%2014.3166C35.7496%2015.2852%2034.5063%2016.7533%2033.5957%2016.7533C32.9774%2016.7533%2032.843%2015.9737%2033.673%2014.9241L39.3887%207.70503H37.2818C37.2818%207.70503%2034.8927%2010.9956%2033.3201%2013.1488C32.9035%2013.6956%2031.5963%2015.3662%2031.1897%2015.7712C30.5244%2016.4394%2029.9565%2016.7533%2029.5533%2016.7533C28.935%2016.7533%2028.8006%2015.9737%2029.6306%2014.9241C30.3698%2013.9892%2038.589%203.59433%2038.589%203.59433H36.5157C36.5157%203.59433%2031.2233%2010.5906%2029.2878%2013.1488C28.8712%2013.6956%2027.564%2015.3662%2027.1574%2015.7712C26.4921%2016.4394%2025.9242%2016.7533%2025.521%2016.7533C24.9027%2016.7533%2024.7683%2015.9737%2025.5983%2014.9241C26.3376%2013.9892%2034.5567%203.59433%2034.5567%203.59433H32.4834C32.4834%203.59433%2026.5425%2011.4445%2024.9498%2013.5538L24.9397%2013.5673L24.933%2013.5741L24.9027%2013.6146C24.8859%2013.6382%2024.8658%2013.6618%2024.849%2013.6855C24.3214%2014.4043%2022.6346%2016.7533%2021.4854%2016.7533C20.8671%2016.7533%2020.7327%2015.9737%2021.5626%2014.9241L27.2784%207.70503H25.1715C25.1715%207.70503%2022.4464%2011.4479%2020.904%2013.564C19.3617%2015.6801%2020.0136%2017.1954%2021.3846%2017.1954C22.5942%2017.1954%2023.3906%2016.2639%2024.0324%2015.5046C23.8947%2016.5407%2024.4793%2017.1954%2025.3732%2017.1954C26.5795%2017.1954%2027.4162%2016.2639%2028.0647%2015.5079C27.9269%2016.5407%2028.5116%2017.1954%2029.4054%2017.1954C30.6454%2017.1954%2031.4922%2016.2167%2032.144%2015.4472C31.9861%2016.5204%2032.5775%2017.1954%2033.4881%2017.1954C34.5298%2017.1954%2035.5211%2016.22%2036.1797%2015.4539C36.1158%2016.2673%2036.2973%2017.2055%2037.2247%2017.2055ZM41.2637%209.7975C42.5742%208.48127%2043.3437%208.3024%2043.6193%208.3024C43.8948%208.3024%2044.0258%208.46777%2044.0258%208.81202C44.0258%209.87175%2040.4539%2014.3976%2039.5634%2015.2919C39.1165%2015.7408%2038.2496%2016.517%2037.5339%2016.517C36.1091%2016.5204%2038.7167%2012.3591%2041.2637%209.7975ZM29.7179%204.63044C29.933%204.01958%2029.644%203.52683%2029.0761%203.52683C28.5083%203.52683%2027.8732%204.01958%2027.6615%204.63044C27.4464%205.24131%2027.7354%205.73405%2028.3033%205.73405C28.8712%205.73405%2029.5029%205.23794%2029.7179%204.63044ZM40.4069%205.73405C40.9748%205.73405%2041.6098%205.24131%2041.8215%204.63044C42.0332%204.01958%2041.7476%203.52683%2041.1797%203.52683C40.6118%203.52683%2039.9768%204.01958%2039.7651%204.63044C39.55%205.23794%2039.839%205.73405%2040.4069%205.73405ZM10.3395%204.98481C12.9806%206.65879%2010.0303%2013.7057%206.70032%2013.7057C6.32733%2013.7057%206.02827%2013.6146%205.78969%2013.456C6.88177%2012.7371%208.02089%2011.3635%208.75679%208.79514L8.60557%208.74114C8.05449%2010.4286%206.88177%2012.2342%205.45367%2013.1522C5.0538%2012.6662%204.91939%2011.9271%204.91939%2011.242C4.91939%209.11576%207.44965%206.46642%2010.3395%204.98481ZM8.95504%2020H97V19.4904H9.3045C5.55447%2019.4904%203.34008%2017.1988%202.80916%2014.1208C3.00405%2014.1714%203.20231%2014.2018%203.40392%2014.2018C3.87436%2014.2018%204.54977%2014.1073%205.28566%2013.7428C5.60824%2013.996%206.01819%2014.1444%206.5155%2014.1444C10.41%2014.1444%2013.2864%206.80392%2010.8267%204.74519C12.8865%203.79683%2015.064%203.47283%2016.5996%204.36045C16.2031%204.65069%2015.8267%204.96794%2015.4773%205.31218C12.5236%208.27877%2011.1426%2014.3301%208.90463%2016.76C8.66269%2016.679%208.39723%2016.6048%208.07465%2016.6048C7.62774%2016.6048%207.22115%2016.814%207.16739%2017.0739C7.11026%2017.3338%207.42613%2017.543%207.87304%2017.543C8.20907%2017.543%208.54845%2017.462%208.992%2017.1954C9.23058%2017.2224%209.47251%2017.2359%209.71445%2017.2393C10.6217%2017.2393%2011.4752%2016.8478%2012.4665%2015.8522C15.0539%2013.2535%2017.2918%207.76915%2018.8073%206.71617C17.3792%209.12926%2015.857%2014.5663%2013.7803%2016.7837C13.5485%2016.6892%2013.2965%2016.6014%2012.9772%2016.6014C12.5303%2016.6014%2012.1237%2016.8107%2012.07%2017.0705C12.0129%2017.3304%2012.3287%2017.5397%2012.7756%2017.5397C13.1217%2017.5397%2013.4712%2017.4553%2013.9383%2017.1684C14.1869%2017.2359%2014.4826%2017.2933%2014.7783%2017.2933C15.5277%2017.2933%2016.4316%2016.868%2017.1876%2016.1087C19.9296%2013.3547%2023.394%207.68478%2026.3308%204.73507C27.3994%203.66183%2029.3046%202.1836%2031.8483%202.1836C34.1434%202.1836%2035.6689%203.59433%2035.6689%203.59433C35.7227%203.54033%2035.7025%203.44583%2035.5782%203.32096C34.3349%202.07222%2032.8363%201.53898%2031.4821%201.53898C30.1279%201.53898%2027.8497%202.01148%2025.0875%204.78232C22.1406%207.73878%2018.7972%2013.6686%2016.6029%2015.8724C15.6822%2016.7972%2015.0841%2017.0064%2014.6002%2017.0064C14.4826%2017.0064%2014.365%2016.9895%2014.2508%2016.9558C14.6137%2016.6892%2015.0438%2016.3112%2015.5747%2015.7746C19.1735%2012.16%2019.9901%205.52481%2021.9928%203.50996C21.855%203.37158%2020.8738%203.59771%2019.1466%205.32906C16.3711%208.1134%2014.7951%2012.9902%2012.0599%2015.7374C11.203%2016.598%2010.3092%2016.9524%209.74469%2016.9524C9.63044%2016.9524%209.51956%2016.9355%209.40867%2016.9085C9.75813%2016.6453%2010.1714%2016.2774%2010.6721%2015.7712C12.6916%2013.7428%2014.8489%207.62403%2017.2011%204.62707C19.8355%204.50557%2019.7952%203.24671%2018.9517%203.24671C18.4746%203.24671%2017.7891%203.56396%2017.1137%203.99933C16.4484%203.41208%2015.326%202.98346%2013.7736%202.98346C12.1305%202.98346%2010.5579%203.44921%209.18353%204.20182C6.17276%204.20182%202.01278%207.40128%202.01278%2012.8046C2.01278%2012.9565%202.01614%2013.1083%202.02622%2013.2535C1.30041%2012.7708%200.658609%2011.8866%200.658609%2010.3881C0.658609%206.04792%207.24468%200.766115%2015.0135%200.766115C18.115%200.766115%2021.277%201.80223%2023.2394%203.22983L23.3503%203.09821C22.144%201.8866%2019.197%200%2014.0996%200C7.39253%200%200%203.95545%200%2010.3645C0%2012.1026%201.02824%2013.2636%202.07663%2013.8137C2.54034%2017.7017%205.71241%2020%208.95504%2020ZM2.68483%2012.619C2.68483%209.22376%205.6116%205.15356%208.41404%204.67432C5.95098%206.30105%204.28767%208.84577%204.28767%2011.0699C4.28767%2011.9946%204.50272%2012.8485%204.96307%2013.4222C4.50608%2013.6382%204.03229%2013.7631%203.54842%2013.7631C3.32664%2013.7631%203.04102%2013.7192%202.7386%2013.618C2.70163%2013.2906%202.68483%2012.9565%202.68483%2012.619Z%22%20fill%3D%22%23FCE1A4%22%2F%3E%0A%3C%2Fg%3E%0A%3Cdefs%3E%0A%3CclipPath%20id%3D%22clip0_2705_863%22%3E%0A%3Crect%20width%3D%2297%22%20height%3D%2220%22%20fill%3D%22white%22%2F%3E%0A%3C%2FclipPath%3E%0A%3C%2Fdefs%3E%0A%3C%2Fsvg%3E%0A","account":"data:image/svg+xml,%3Csvg%20width%3D%2214%22%20height%3D%2214%22%20viewBox%3D%220%200%2014%2014%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cg%20clip-path%3D%22url(%23clip0_2705_897)%22%3E%0A%3Cpath%20d%3D%22M7%208.39995C8.701%208.39995%209.8%207.12595%209.8%204.54995C9.8%201.97395%208.701%200.699951%207%200.699951C5.299%200.699951%204.2%201.99495%204.2%204.57095C4.2%207.14695%205.299%208.39995%207%208.39995ZM12.348%2011.137L9.443%209.82795C8.7423%2010.2501%207.8967%2010.5%206.993%2010.5C6.0893%2010.5%205.2437%2010.2501%204.5213%209.81605L1.652%2011.158C0.6699%2011.6074%200%2012.5811%200%2013.7116C0%2013.7123%200%2013.7123%200%2013.713V14H14V13.713C14%2013.713%2014%2013.7123%2014%2013.7116C14%2012.5811%2013.3301%2011.6074%2012.3655%2011.165L12.348%2011.137Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fg%3E%0A%3Cdefs%3E%0A%3CclipPath%20id%3D%22clip0_2705_897%22%3E%0A%3Crect%20width%3D%2214%22%20height%3D%2214%22%20fill%3D%22white%22%2F%3E%0A%3C%2FclipPath%3E%0A%3C%2Fdefs%3E%0A%3C%2Fsvg%3E%0A","search":"data:image/svg+xml,%3Csvg%20width%3D%2214%22%20height%3D%2214%22%20viewBox%3D%220%200%2014%2014%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cg%20clip-path%3D%22url(%23clip0_2705_910)%22%3E%0A%3Cpath%20d%3D%22M14.0003%2012.4252L10.5003%208.95035C11.1254%208.02565%2011.5006%206.92525%2011.5006%205.75065C11.5006%202.57545%208.92528%200.000854492%205.75078%200.000854492C2.57628%200.000854492%200.000976562%202.57615%200.000976562%205.75065C0.000976562%208.92515%202.57628%2011.5005%205.75078%2011.5005C6.95058%2011.5005%208.05098%2011.1505%208.95048%2010.5254L12.4253%2014.0002L14.0003%2012.4252ZM1.52558%205.74995C1.52558%203.42525%203.40088%201.54995%205.72558%201.54995C8.05028%201.54995%209.95078%203.42525%209.95078%205.74995C9.95078%208.07465%208.07548%209.94995%205.75078%209.94995C3.42608%209.94995%201.52558%208.07465%201.52558%205.74995Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fg%3E%0A%3Cdefs%3E%0A%3CclipPath%20id%3D%22clip0_2705_910%22%3E%0A%3Crect%20width%3D%2214%22%20height%3D%2214%22%20fill%3D%22white%22%2F%3E%0A%3C%2FclipPath%3E%0A%3C%2Fdefs%3E%0A%3C%2Fsvg%3E%0A","builder":"data:image/svg+xml,%3Csvg%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cg%20clip-path%3D%22url(%23clip0_2705_143)%22%3E%0A%3Cpath%20d%3D%22M35.5527%2023.1151C30.0633%2027.2946%2024.5716%2031.4769%2019.0823%2035.6564C18.4858%2036.1126%2017.5165%2036.1126%2016.9177%2035.6564C11.4284%2031.4769%205.93903%2027.2946%200.44735%2023.1151C-0.149117%2022.6589%20-0.149117%2021.9225%200.44735%2021.4664C1.41894%2020.7272%202.39053%2019.988%203.35978%2019.2488C7.82862%2022.6507%2012.2975%2026.0553%2016.7663%2029.4572C17.449%2029.9765%2018.5534%2029.9765%2019.2337%2029.4572C23.7025%2026.0553%2028.1714%2022.6534%2032.6402%2019.2488C33.6118%2019.988%2034.5811%2020.7272%2035.5527%2021.4664C36.1491%2021.9225%2036.1491%2022.6589%2035.5527%2023.1151Z%22%20fill%3D%22%231890FF%22%2F%3E%0A%3Cpath%20d%3D%22M17.7962%2011.7417C17.5655%2011.989%2017.2999%2012.1951%2017.039%2012.3984C16.3353%2012.9535%2015.6293%2013.5031%2014.9187%2014.0417C14.8395%2014.1021%2014.688%2014.1488%2014.6251%2014.0994C13.8772%2013.5443%2013.1386%2012.97%2012.4%2012.4012C12.3278%2012.3462%2012.2602%2012.2858%2012.1577%2012.2033C13.12%2011.4614%2014.038%2010.7195%2014.9863%2010.0352C15.9648%209.32904%2016.9108%209.46094%2017.7729%2010.3485C18.2202%2010.8129%2018.2389%2011.2663%2017.7962%2011.7417Z%22%20fill%3D%22%231890FF%22%2F%3E%0A%3Cpath%20d%3D%22M23.5021%2014.2285C23.8377%2014.6022%2023.8307%2015.0117%2023.5115%2015.4129C23.3297%2015.6382%2023.1154%2015.8333%2022.8964%2016.0064C22.004%2016.7126%2021.1023%2017.3968%2020.2123%2018.1003C20.0631%2018.2184%2019.9606%2018.2212%2019.8115%2018.103C18.9587%2017.4353%2018.099%2016.7813%2017.2369%2016.1191C17.2649%2016.0723%2017.2765%2016.0394%2017.2975%2016.0201C18.339%2015.2178%2019.3665%2014.3879%2020.4266%2013.6212C21.5147%2012.8381%2022.5492%2013.1623%2023.5021%2014.2285Z%22%20fill%3D%22%231890FF%22%2F%3E%0A%3Cpath%20d%3D%22M35.5527%2012.8857C30.0633%208.70344%2024.5716%204.52391%2019.0823%200.341637C18.4858%20-0.111763%2017.5165%20-0.111763%2016.9177%200.341637C11.4284%204.52391%205.93903%208.70344%200.44735%2012.8857C-0.149117%2013.3391%20-0.149117%2014.0783%200.44735%2014.5317C1.96647%2015.6886%203.4856%2016.8454%205.00239%2018.0023C8.97495%2021.0249%2012.9475%2024.0504%2016.9177%2027.073C17.5165%2027.5292%2018.4858%2027.5292%2019.0823%2027.073C23.0525%2024.0504%2027.025%2021.0249%2030.9976%2018.0023C32.5167%2016.8454%2034.0335%2015.6886%2035.5527%2014.5317C36.1491%2014.0783%2036.1491%2013.3391%2035.5527%2012.8857ZM27.9873%2015.5649C27.5213%2016.1887%2026.9715%2016.7547%2026.3866%2017.2191C24.0614%2019.0685%2021.7081%2020.8711%2019.3619%2022.6792C19.2826%2022.7396%2019.1195%2022.7534%2019.045%2022.6984C14.8045%2019.4504%2010.5663%2016.1914%206.33046%2012.9324C6.31648%2012.9214%206.30483%2012.9022%206.26755%2012.8582C6.35143%2012.7868%206.419%2012.7263%206.4889%2012.6714C8.62546%2011.0144%2010.7597%209.35469%2012.8986%207.70046C13.9074%206.92281%2014.9652%206.27706%2016.1675%206.02151C17.0296%205.84015%2017.873%205.91159%2018.7048%206.21661C19.4923%206.50514%2020.2146%206.95304%2020.881%207.52185C21.6569%208.18409%2022.2137%208.97548%2021.9155%2010.2368C22.2929%2010.1818%2022.6447%2010.1076%2022.9989%2010.0801C24.9607%209.9235%2026.5614%2010.844%2027.9011%2012.4461C28.7329%2013.4408%2028.7702%2014.5125%2027.9873%2015.5649Z%22%20fill%3D%22%231890FF%22%2F%3E%0A%3C%2Fg%3E%0A%3Cdefs%3E%0A%3CclipPath%20id%3D%22clip0_2705_143%22%3E%0A%3Crect%20width%3D%2236%22%20height%3D%2236%22%20fill%3D%22white%22%2F%3E%0A%3C%2FclipPath%3E%0A%3C%2Fdefs%3E%0A%3C%2Fsvg%3E%0A","betslip":"data:image/svg+xml,%3Csvg%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cg%20clip-path%3D%22url(%23clip0_2705_964)%22%3E%0A%3Cpath%20d%3D%22M18%200V18L15.75%2015.75L13.5%2018L11.25%2015.75L9%2018L6.75%2015.75L4.5%2018L2.25%2015.75L0%2018V0H18ZM15.7824%202.7324H2.2185V4.3398H15.8148V2.7324H15.7824ZM15.7824%206.7176H2.2185V8.325H15.8148V6.7176H15.7824ZM15.7824%2010.7037H2.2185V12.3111H15.8148V10.7037H15.7824Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fg%3E%0A%3Cdefs%3E%0A%3CclipPath%20id%3D%22clip0_2705_964%22%3E%0A%3Crect%20width%3D%2218%22%20height%3D%2218%22%20fill%3D%22white%22%2F%3E%0A%3C%2FclipPath%3E%0A%3C%2Fdefs%3E%0A%3C%2Fsvg%3E%0A","home":"data:image/svg+xml,%3Csvg%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cg%20clip-path%3D%22url(%23clip0_2708_24)%22%3E%0A%3Cpath%20d%3D%22M3.231%206.741H4.887L4.059%203.69L3.231%206.741ZM0%200V11.7H8.1V5.4L11.61%200H0ZM5.634%209.45L5.157%207.722H2.961L2.493%209.45H1.143L3.303%202.25H4.806L6.957%209.45H5.634ZM9.9%206.57L10.485%205.67H11.61V1.656L9%205.67V18H18V6.57H9.9ZM15.903%2015.777H11.097V14.877L14.31%209.585H11.178V8.523H15.84V9.423L12.6%2014.742H15.894L15.903%2015.777Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fg%3E%0A%3Cdefs%3E%0A%3CclipPath%20id%3D%22clip0_2708_24%22%3E%0A%3Crect%20width%3D%2218%22%20height%3D%2218%22%20fill%3D%22white%22%2F%3E%0A%3C%2FclipPath%3E%0A%3C%2Fdefs%3E%0A%3C%2Fsvg%3E%0A","bets":"data:image/svg+xml,%3Csvg%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cg%20clip-path%3D%22url(%23clip0_2708_74)%22%3E%0A%3Cpath%20d%3D%22M15.6679%2010.0839H6.7885L7.27133%208.69388H16.1507L15.6679%2010.0839ZM-7.57435e-05%2015.9985C-7.57435e-05%2017.2265%200.739497%2018.002%201.99434%2018.002C5.59761%2018.002%209.20089%2018.002%2012.8042%2018.002C14.059%2018.002%2014.831%2017.4853%2015.2814%2016.3216C16.021%2014.4474%2017.2443%2010.3752%2017.8551%208.4034C18.273%207.33649%2017.7587%206.52929%2016.6002%206.52929C13.3834%206.52929%2010.1657%206.52929%206.91641%206.52929C6.14441%206.52929%205.82282%206.75552%205.53275%207.4668C4.72832%209.47032%203.6023%2013.8013%202.79787%2015.8048C2.66905%2016.0953%202.54023%2016.3541%202.2835%2016.5478C2.0583%2016.7098%201.80066%2016.8066%201.54393%2016.6772C1.28719%2016.5478%201.18991%2016.289%201.18991%2015.9985C1.18991%2012.2819%201.18991%205.78543%201.18991%202.06888L1.80156%201.42276L3.28161%202.7159L4.82561%201.16485L6.36962%202.61908L7.97848%201.19743L9.6513%202.74848L11.2602%201.2291L12.7402%202.74848V5.49586L13.9626%205.52843V2.458L11.2926%200.00201416L9.58734%201.45624L7.97848%200.00201416L6.43447%201.45624L4.82561%200.00201416L3.21675%201.45624L1.60789%200.00201416L-0.000976562%201.45624C-0.000976562%201.45624%20-0.000976562%208.50204%20-0.000976562%2010.3762C-0.000976562%2012.2503%20-0.000976562%2014.1253%20-0.000976562%2015.9994L-7.57435e-05%2015.9985ZM14.8959%2013.0249H5.88768L6.30566%2011.7317H15.2175L14.8959%2013.0249Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fg%3E%0A%3Cdefs%3E%0A%3CclipPath%20id%3D%22clip0_2708_74%22%3E%0A%3Crect%20width%3D%2218%22%20height%3D%2218%22%20fill%3D%22white%22%2F%3E%0A%3C%2FclipPath%3E%0A%3C%2Fdefs%3E%0A%3C%2Fsvg%3E%0A","games":"data:image/svg+xml,%3Csvg%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cg%20clip-path%3D%22url(%23clip0_2708_99)%22%3E%0A%3Cpath%20d%3D%22M8.5761%201.54003C8.6508%201.54003%208.7237%201.54904%208.7867%201.56526L17.3007%203.61802C17.703%203.71715%2017.9982%204.0758%2017.9982%204.50383C17.9982%204.57772%2017.9892%204.64981%2017.9739%204.71199L14.9427%2017.3142C14.8428%2017.708%2014.4864%2018%2014.0616%2018C13.9851%2018%2013.9113%2017.9901%2013.8465%2017.9739L5.3946%2015.9355L5.3271%2015.9193C4.9302%2015.822%204.635%2015.4633%204.635%2015.0353C4.635%2014.9614%204.644%2014.8893%204.6593%2014.8271L7.6905%202.22488C7.7526%201.97887%207.9155%201.77342%208.1333%201.65537C8.2647%201.58148%208.415%201.54003%208.5761%201.54003ZM11.8116%206.74493C11.7279%206.74493%2011.6478%206.75304%2011.5686%206.77016C11.0952%206.87469%2010.7217%207.24506%2010.611%207.71004C10.5858%207.85151%2010.5723%207.9975%2010.5723%208.14618C10.5723%208.41472%2010.6164%208.67424%2010.6965%208.90223C10.5579%208.804%2010.4013%208.73011%2010.2303%208.68325C10.1601%208.67154%2010.0872%208.66523%2010.0134%208.66523C9.3033%208.66523%208.7282%209.24105%208.7282%209.95204C8.7282%2010.5225%209.099%2011.0064%209.6093%2011.1758C9.7218%2011.192%209.8379%2011.201%209.9549%2011.201C10.3113%2011.201%2010.6497%2011.1217%2010.9377%2010.9856C10.4247%2011.8246%209.9945%2012.2031%209.4095%2012.0643L11.9862%2012.6861C11.7063%2012.6203%2011.4777%2012.4256%2011.3697%2012.1841C11.2212%2011.8291%2011.1339%2011.4425%2011.1249%2011.0352C11.3625%2011.319%2011.6586%2011.5533%2012.0015%2011.7237C12.0636%2011.7543%2012.1284%2011.7795%2012.1968%2011.8003C12.2787%2011.8174%2012.3642%2011.8264%2012.4506%2011.8264C13.0473%2011.8264%2013.545%2011.4038%2013.662%2010.8424C13.6872%2010.7387%2013.7007%2010.6315%2013.7007%2010.5207C13.7007%2010.3918%2013.6827%2010.2683%2013.6494%2010.1521C13.5441%209.74118%2013.2219%209.41677%2012.8142%209.30773C12.7116%209.28431%2012.6045%209.27169%2012.4947%209.27169C12.4497%209.27169%2012.4056%209.27349%2012.366%209.2789C12.5433%209.08876%2012.6954%208.87429%2012.8214%208.63459C12.8772%208.53096%2012.9213%208.41922%2012.9555%208.29126L12.9779%208.19464C12.991%208.12295%2012.9978%208.04886%2012.9978%207.97317C12.9978%207.40185%2012.6126%206.92155%2012.087%206.77827C11.9988%206.75665%2011.9061%206.74493%2011.8116%206.74493ZM5.0994%200C5.4351%200%205.7636%200.0333417%206.0489%200.0919149L6.22485%200.129875L6.3981%200.173917L6.5016%200.200951C6.6087%200.231589%206.7131%200.266733%206.8175%200.304581C6.8571%200.318098%206.8958%200.331615%206.9345%200.346934C7.0359%200.386583%207.1361%200.429237%207.2351%200.474894C7.2711%200.491114%207.3071%200.509136%207.3422%200.526258C7.443%200.57582%207.542%200.627184%207.6392%200.683054C7.6644%200.697472%207.6887%200.712791%207.7355%200.740726C7.893%200.838048%208.0451%200.943479%208.1693%201.05071C8.0451%201.08496%207.9281%201.13632%207.8201%201.2003C7.4979%201.39675%207.2576%201.71574%207.1631%202.10233L7.0839%202.46819C6.5295%202.04736%205.8392%201.79775%205.0904%201.79775C3.267%201.79775%201.7892%203.2774%201.7892%205.10308C1.7892%206.92876%203.267%208.40841%205.0904%208.40841C5.2875%208.40841%205.481%208.39129%205.6484%208.36065L5.5872%208.69227C5.4279%208.71569%205.2659%208.72831%205.0985%208.73011C4.8537%208.72921%204.6143%208.70488%204.4064%208.66163L4.1598%209.87635C4.4631%209.93672%204.7763%209.96916%205.0985%209.97006C5.1525%209.97096%205.2056%209.96466%205.2605%209.96285L5.202%2010.2053C5.1669%2010.2062%205.1327%2010.2107%205.0967%2010.2107C4.761%2010.2098%204.4334%2010.1764%204.1481%2010.1187L3.97215%2010.0808L3.7989%2010.0367C3.7647%2010.0277%203.7296%2010.0196%203.6954%2010.0097C3.5883%209.97907%203.4839%209.94393%203.3795%209.90608C3.3399%209.89167%203.3012%209.87815%203.2625%209.86283C3.1611%209.82318%203.0609%209.78053%202.9619%209.73487C2.9259%209.71865%202.8899%209.70063%202.8548%209.68351C2.754%209.63394%202.655%209.58258%202.5578%209.52671C2.5326%209.51229%202.5092%209.49697%202.4615%209.46904C1.3617%208.8004%200.5337%207.72716%200.1764%206.41872C0.1692%206.39349%200.1629%206.36736%200.1566%206.34123C0.1305%206.23309%200.1053%206.12496%200.0855%206.01412C0.0738%205.95104%200.0657%205.88796%200.0567%205.82488C0.0441%205.74288%200.0315%205.65998%200.0234%205.57617C0.009%205.42118%200%205.26348%200%205.10488C0%204.94628%200.009%204.78859%200.0234%204.63359C0.0315%204.54979%200.045%204.46778%200.0567%204.38488C0.0657%204.3218%200.0738%204.25782%200.0855%204.19564C0.1053%204.08481%200.1296%203.97667%200.1566%203.86854C0.1638%203.8424%200.1701%203.81627%200.1854%203.75499C0.5337%202.4835%201.3617%201.40936%202.4849%200.72811C2.5092%200.712791%202.5335%200.697472%202.5587%200.683054C2.6559%200.627184%202.7549%200.57582%202.8557%200.526258C2.8917%200.509136%202.9268%200.491114%202.9628%200.474894C3.0612%200.429237%203.1614%200.386583%203.2634%200.346934C3.3021%200.332516%203.3417%200.318999%203.3804%200.304581C3.4839%200.266733%203.5892%200.231589%203.6963%200.200951L3.7998%200.173917C3.915%200.143279%204.0311%200.114443%204.149%200.0919149L4.1175%200.0973217C4.4352%200.0333417%204.7637%200%205.0994%200ZM1.6767%206.28265L0.5247%206.73862C0.7299%207.31084%201.0377%207.83349%201.4229%208.27775L2.3733%207.48476C2.0745%207.14323%201.8387%206.74493%201.6767%206.28265ZM5.7951%207.7569L5.7348%208.08941C5.6178%208.11735%205.499%208.13897%205.3631%208.15429L5.346%207.83529C5.5062%207.82178%205.6628%207.79294%205.7951%207.7569ZM3.8097%207.52441C4.0815%207.67039%204.3812%207.77131%204.7124%207.81907L4.68225%207.97121L4.6674%208.13537L4.65075%208.13192C4.58432%208.12298%204.51818%208.11111%204.45296%208.09719L4.6674%208.13537C4.58741%208.1239%204.50914%208.10962%204.43253%208.09265C4.37697%208.0805%204.32212%208.06677%204.26805%208.05162C4.24498%208.04496%204.22168%208.03812%204.19853%208.03103C4.15557%208.01808%204.1135%208.00415%204.07201%207.98939C4.05208%207.98207%204.03186%207.97463%204.01176%207.967C3.97502%207.9532%203.93914%207.93871%203.90379%207.9236C3.87818%207.91266%203.85235%207.90124%203.82673%207.88949C3.77499%207.86535%203.72461%207.84013%203.6756%207.81367L3.75319%207.85457C3.72161%207.83905%203.69034%207.82301%203.6594%207.80646L3.74475%207.66333L3.8097%207.52441ZM2.7153%206.45657L2.7225%206.46859L2.7234%206.46919L2.7153%206.45657C2.78612%206.57976%202.86389%206.69495%202.94847%206.80243C3.0559%206.93793%203.17616%207.06372%203.3084%207.17837L3.201%207.29837L3.0996%207.41987C2.8377%207.19279%202.6181%206.92606%202.4462%206.62869L2.448%206.62703L2.439%206.61337L2.592%206.53542L2.7153%206.45657ZM2.0457%204.93547L2.3634%204.95259C2.3607%205.00215%202.3598%205.05352%202.3598%205.10398V5.10578C2.3598%205.38243%202.4003%205.64916%202.4768%205.90148L2.3265%205.93542L2.1717%205.99339C2.15478%205.93734%202.13941%205.88057%202.12564%205.82314L2.1663%205.97267C2.0871%205.71314%202.0412%205.41487%202.0412%205.10668V5.10398C2.0412%205.04751%202.0427%204.99134%202.0457%204.93547ZM2.6262%203.30173L2.6208%203.31074L2.8791%203.49817L2.8845%203.49096C2.7036%203.73877%202.5632%204.01722%202.4687%204.33802L2.322%204.28335L2.1618%204.24791L2.16825%204.22703C2.22804%204.02497%202.30839%203.83184%202.40546%203.65188C2.47154%203.52867%202.5452%203.41239%202.6262%203.30173ZM1.4274%201.92391C1.0377%202.37447%200.729%202.89712%200.5139%203.50358L1.6848%203.90098C1.8387%203.46393%202.0745%203.06563%202.3697%202.72771L1.4229%201.93021L1.4274%201.92391ZM6.3783%202.3213C6.6078%202.43214%206.822%202.57091%207.011%202.72861L6.93%203.07284C6.7275%202.88721%206.4962%202.73131%206.228%202.60516L6.3783%202.3213ZM3.9816%202.25372L4.0545%202.44205L4.0977%202.55199C3.7908%202.67454%203.5271%202.83855%203.2967%203.0404L3.15525%202.87309L3.0879%202.798C3.26664%202.64102%203.46416%202.50504%203.68322%202.39067C3.71443%202.37399%203.74598%202.35816%203.77784%202.34287C3.84403%202.31147%203.91184%202.28166%203.9816%202.25372ZM5.1039%202.04285C5.16559%202.04285%205.22859%202.04482%205.29053%202.04858L5.1021%202.04285C5.18259%202.04285%205.26228%202.04601%205.34114%202.05218C5.39297%202.05607%205.44345%202.06125%205.49274%202.06756C5.49996%202.06876%205.5079%202.06981%205.51583%202.07089L5.53081%202.07269C5.58815%202.0808%205.64373%202.09044%205.697%202.10143L5.652%202.41682C5.59706%202.40571%205.5416%202.39622%205.48563%202.38842C5.47366%202.38669%205.46105%202.385%205.44835%202.3834L5.48563%202.38842C5.42897%202.38052%205.3718%202.37434%205.3141%202.36993L5.44835%202.3834C5.39197%202.37628%205.33387%202.37083%205.27472%202.36719L5.1012%202.36185H5.0994L5.06059%202.36061L5.0184%202.36005C4.9059%202.36005%204.7961%202.37086%204.6908%202.39249L4.67475%202.25357L4.6422%202.0771L4.6557%202.07529C4.72012%202.06352%204.79005%202.05436%204.86286%202.04865C4.91895%202.04408%204.97518%202.04195%205.0319%202.04195C5.0571%202.04195%205.0805%202.04195%205.1039%202.04285ZM5.0985%200.238798C4.7763%200.2397%204.4631%200.27214%204.1904%200.327109L4.3839%201.55084C4.6143%201.50398%204.8537%201.47875%205.0985%201.47875C5.3433%201.47875%205.5827%201.50398%205.7906%201.54723L6.0372%200.332516C5.7339%200.27214%205.4198%200.2397%205.0985%200.238798Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fg%3E%0A%3Cdefs%3E%0A%3CclipPath%20id%3D%22clip0_2708_99%22%3E%0A%3Crect%20width%3D%2218%22%20height%3D%2218%22%20fill%3D%22white%22%2F%3E%0A%3C%2FclipPath%3E%0A%3C%2Fdefs%3E%0A%3C%2Fsvg%3E%0A","roulette":"data:image/svg+xml,%3Csvg%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Cg%20clip-path%3D%22url(%23clip0_2708_124)%22%3E%0A%3Cpath%20d%3D%22M9%2018C4.05%2018%200%2013.9824%200%209C0%204.0176%204.05%200%209%200C13.95%200%2018%204.0176%2018%209C18%2013.9824%2013.9824%2018%209%2018ZM15.1389%209C15.1389%205.625%2012.4065%202.8611%209%202.8611C5.5935%202.8611%202.8926%205.625%202.8926%209C2.8926%2012.375%205.625%2015.1389%209%2015.1389C12.375%2015.1389%2015.1389%2012.375%2015.1389%209ZM10.7361%201.3176C10.1898%201.1889%209%201.125%209%201.125V2.2176C9%202.2176%2010.0287%202.2815%2010.5111%202.3787L10.7361%201.3176ZM8.9037%2015.75C8.3574%2015.7824%208.0676%2015.7176%207.5861%2015.6213L7.1685%2016.65C7.7796%2016.875%208.3574%2016.9074%209.0009%2016.875L8.9046%2015.75H8.9037ZM15.7176%204.8537C15.3963%204.3713%2014.6565%203.5361%2014.6565%203.5361L13.8852%204.3074C13.8852%204.3074%2014.5278%205.0463%2014.8176%205.4648L15.7176%204.8537ZM4.1463%2013.725C3.7287%2013.3713%203.5676%2013.1139%203.3102%2012.6963L2.2815%2013.1139C2.5704%2013.6926%202.9241%2014.1426%203.4065%2014.5926L4.1454%2013.725H4.1463ZM16.6824%2010.7676C16.8111%2010.2213%2016.875%209%2016.875%209H15.7824C15.7824%209%2015.7185%2010.0287%2015.6213%2010.5111L16.6824%2010.7685V10.7676ZM2.25%208.9037C2.2176%208.3574%202.2824%208.0676%202.3787%207.5861L1.35%207.1685C1.125%207.7796%201.0926%208.3574%201.125%209.0009L2.25%208.9046V8.9037ZM13.1463%2015.75C13.6287%2015.4287%2014.4639%2014.6889%2014.4639%2014.6889L13.6926%2013.9176C13.6926%2013.9176%2012.9537%2014.5602%2012.5352%2014.85L13.1463%2015.75ZM4.275%204.1787C4.6287%203.7611%204.8861%203.6%205.3037%203.3426L4.8861%202.3139C4.3074%202.6028%203.8574%202.9565%203.4074%203.4389L4.275%204.1778V4.1787ZM14.2389%2010.4787C14.3676%2010.0287%2014.175%209.6426%2013.7565%209.5148C13.4676%209.4185%2013.1139%209.5472%2012.9204%209.9009C12.8565%209.8685%2011.1843%209.2583%2010.3167%208.9046C10.3491%208.5185%2010.0917%208.1657%209.7704%207.9722C10.0593%207.1046%2010.4778%205.2398%2010.4778%205.1435C10.7991%205.1759%2011.1852%204.9509%2011.2815%204.6611C11.4102%204.3074%2011.2176%203.825%2010.8639%203.7287L10.9278%203.7611C10.5741%203.6324%2010.0917%203.825%209.9639%204.2435C9.8676%204.5324%209.9963%204.8861%2010.2528%205.0796C10.2204%205.1435%209.5139%206.8796%209.2241%207.812C8.838%207.7796%208.4528%207.9731%208.1954%208.2944C7.3917%208.037%205.5917%207.6194%205.4315%207.5555C5.4639%207.2342%205.2389%206.8481%204.9491%206.7518C4.5954%206.6231%204.1778%206.8157%204.0167%207.1055C3.8556%207.3953%203.9528%207.9731%204.3704%208.1342C4.6593%208.2305%205.0778%208.1342%205.238%207.8453C5.3019%207.8777%207.0704%208.5842%207.938%208.9379C7.8741%209.3879%208.0667%209.774%208.4519%2010.0305C8.163%2011.1231%207.9056%2012.5379%207.8408%2012.6981C7.5195%2012.6657%207.1334%2012.8907%207.0371%2013.1805C6.9084%2013.5342%207.0371%2013.9842%207.5195%2014.1444C8.0019%2014.3046%208.3556%2014.0805%208.4834%2013.662C8.5797%2013.3731%208.451%2013.0194%208.0973%2012.8259C8.1297%2012.762%208.7084%2011.0898%209.0612%2010.1898C9.5751%2010.1574%209.9612%2010.0287%2010.0899%209.6759C11.0223%209.9333%2012.726%2010.3509%2012.7899%2010.3833C12.7575%2010.7046%2013.0473%2010.9296%2013.3362%2011.0259C13.5936%2011.0583%2014.0751%2010.8972%2014.2362%2010.4796L14.2389%2010.4787Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fg%3E%0A%3Cdefs%3E%0A%3CclipPath%20id%3D%22clip0_2708_124%22%3E%0A%3Crect%20width%3D%2218%22%20height%3D%2218%22%20fill%3D%22white%22%2F%3E%0A%3C%2FclipPath%3E%0A%3C%2Fdefs%3E%0A%3C%2Fsvg%3E%0A"}</script>
+<script>
+const find = (selector, root = document) => root.querySelector(selector);
+const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+const artwork = JSON.parse(find('#artwork').textContent);
+for (const target of all('[data-art]')) {
+  const source = artwork[target.dataset.art];
+  if (!source) continue;
+  const image = new Image();
+  image.alt = "";
+  image.src = source;
+  target.replaceChildren(image);
+}
+
+const choices = (labels, prices) => '<div class="choices">' + labels.map((label, index) =>
+  '<div class="choice"><span>' + label + '</span><strong>' + prices[index] + '</strong></div>').join('') + '</div>';
+const matchOdds = choices(['Newcastle', 'Draw', 'Ipswich'], ['14/1', '12/1', '11/1']);
+const pageMarkets = [
+  ['90 Minutes', matchOdds],
+  ['Both teams to score', choices(['Yes', 'No'], ['4/9', '13/8'])],
+  ['Match result and both teams to score', matchOdds],
+  ['Match result and both teams to score', [
+    ['0.5','4/9','13/8'], ['1.5','50/1','75/1'], ['2.5','20/3','35/4'], ['3.5','40/5','1/5'], ['4.5','20/1','12/1']
+  ].map(([line, over, under]) => choices(['Over ' + line, 'Under ' + line], [over, under])).join('')]
+];
+const market = (name, body, className = '') => '<details class="market ' + className + '" open><summary><h2>' + name + '</h2></summary>' + body + '</details>';
+find('#markets').insertAdjacentHTML('beforeend', pageMarkets.map(([name, body]) => market(name, body)).join(''));
+
+for (const chips of all('.form-chips')) {
+  chips.innerHTML = ['L', 'W', 'D', 'W', 'D'].map((result) =>
+    '<b class="' + ({L:'lost',W:'won',D:'draw'}[result]) + '">' + result + '</b>').join('');
+}
+const upcomingFixtures = [['Arsenal', 'Newcastle'], ['Ipswich', 'Liverpool']];
+const meetingFixtures = [
+  ['Ipswich', 'Newcastle', [0, 3]],
+  ['Newcastle', 'Ipswich', [2, 1]],
+  ['Ipswich', 'Newcastle', [2, 0]],
+  ['Newcastle', 'Ipswich', [1, 0]],
+  ['Newcastle', 'Ipswich', [2, 0]]
+];
+const recentFixtures = [
+  ['Newcastle', [
+    ['Newcastle', 'Arsenal', [0, 2]],
+    ['Newcastle', 'Chelsea', [2, 1]],
+    ['Newcastle', 'Liverpool', [1, 1]],
+    ['Newcastle', 'Leeds', [3, 0]],
+    ['Newcastle', 'Manchester City', [2, 2]]
+  ]],
+  ['Ipswich', [
+    ['Chelsea', 'Ipswich', [2, 1]],
+    ['Brighton', 'Ipswich', [0, 1]],
+    ['Liverpool', 'Ipswich', [2, 2]],
+    ['Manchester City', 'Ipswich', [1, 2]],
+    ['Manchester United', 'Ipswich', [0, 0]]
+  ]]
+];
+function renderFixture([home, away, scores], competition) {
+  const time = scores ? '<small>Mon, 1 Jan, ' + competition + '</small>' : '<time>Mon, 1 Jan, 17:00</time>';
+  if (scores) {
+    const teams = [home, away].map((team, index) =>
+      '<div class="fixture-result-team"><strong class="fixture-score">' + scores[index] + '</strong>' + team + '</div>'
+    ).join('');
+    return '<article class="fixture fixture-result"><div>' + time + teams + '</div></article>';
+  }
+  return '<article class="fixture"><div>' + time + '<div>' + home + '</div><div>' + away + '</div>' +
+    '<span class="boost">25% Boost <img src="flow4-assets/boost.svg" alt=""></span></div><div class="fixture-prices">' +
+    ['10/1', '9/1', '10/1'].map(price => '<strong class="fixture-price">' + price + '</strong>').join('') +
+    '</div></article>';
+}
+find('#h2h-meeting-fixtures').innerHTML = meetingFixtures.map(match => renderFixture(match, 'Premier League')).join('');
+find('#h2h-upcoming-fixtures').innerHTML = upcomingFixtures.map(match => renderFixture(match)).join('');
+find('#h2h-recent-fixtures').innerHTML = recentFixtures.map(([team, matches], index) =>
+  '<div role="group" aria-label="' + team + ' recent results">' +
+  matches.map(match => renderFixture(match, index === 0 ? 'Premier League' : 'FA Cup')).join('') + '</div>'
+).join('');
+
+const seasonMatchCount = 10;
+const seasonMetrics = [
+  ['Goals for', 1, 2], ['Goals Conceded', 1, 2], ['Shots on Target', 3, 0],
+  ['Both Teams Scored', 0.6, 0.5, 'rate'], ['Corner Kicks', 3, 3], ['Fouls', 3, 6],
+  ['Yellow Cards', 3, 3], ['Red Cards', 3, 3], ['Clean Sheets', 0.5, 0.4, 'rate']
+];
+const seasonMarketOffers = {
+  'per-match': [
+    ['Match Over/Under Corners', 5.5, ['1/14', '1/14']],
+    ['Match Over/Under Goals', 2.5, ['4/5', '10/11']]
+  ],
+  totals: [
+    ['Season Total Corners', 59.5, ['10/11', '10/11']],
+    ['Season Total Goals', 29.5, ['5/6', '11/10']]
+  ]
+};
+const seasonModeButtons = all('[data-season-mode]');
+const seasonMarketSlider = find('#season-markets');
+const seasonMarketPages = find('.season-market-pages');
+enableHorizontalDrag(seasonMarketSlider);
+function seasonMarketCard([label, line, odds], index) {
+  const extraId = 'season-market-extra-' + index;
+  const lineChoices = (threshold, prices) => choices(['Over ' + threshold, 'Under ' + threshold], prices);
+  return '<article class="market season-market"><header class="season-market-header"><h2>' + label +
+    '</h2><button type="button" class="season-market-more" aria-expanded="false" aria-controls="' +
+    extraId + '">View More</button></header>' + lineChoices(line, odds) +
+    '<div class="season-market-extra" id="' + extraId + '" hidden>' +
+    lineChoices(line - 1, ['4/6', '6/5']) + lineChoices(line + 1, ['6/5', '4/6']) + '</div></article>';
+}
+seasonMarketSlider.addEventListener('click', event => {
+  const button = event.target.closest('.season-market-more');
+  if (!button) return;
+  const extra = document.getElementById(button.getAttribute('aria-controls'));
+  extra.hidden = !extra.hidden;
+  button.setAttribute('aria-expanded', String(!extra.hidden));
+  button.textContent = extra.hidden ? 'View More' : 'View Less';
+});
+function seasonMarketEnd() {
+  return seasonMarketSlider.scrollWidth - seasonMarketSlider.clientWidth;
+}
+seasonMarketSlider.addEventListener('scroll', () => {
+  const active = seasonMarketSlider.scrollLeft > seasonMarketEnd() / 2 ? 1 : 0;
+  all('button', seasonMarketPages).forEach((button, index) =>
+    button.setAttribute('aria-pressed', String(index === active)));
+}, {passive:true});
+seasonMarketPages.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  seasonMarketSlider.scrollTo({
+    left:button === seasonMarketPages.firstElementChild ? 0 : seasonMarketEnd(),
+    behavior:reducedMotion.matches ? 'instant' : 'smooth'
+  });
+});
+find('#season-match-count').textContent = seasonMatchCount;
+function renderSeason(mode) {
+  const totals = mode === 'totals';
+  seasonModeButtons.forEach(button =>
+    button.setAttribute('aria-pressed', String(button.dataset.seasonMode === mode)));
+  find('.stats-list').innerHTML = seasonMetrics.map(([label, home, away, unit]) => {
+    const format = value => {
+      if (totals) return String(Math.round(value * seasonMatchCount));
+      return unit === 'rate' ? Math.round(value * 100) + '%' : String(value);
+    };
+    const max = Math.max(home, away);
+    const bar = (value, other) => '<span><i class="' + (value < other ? 'less' : '') +
+      '" style="width:' + (max ? value / max * 100 : 0) + '%"></i></span>';
+    return '<div class="stat-row"><div class="stat-labels"><span>' + format(home) + '</span><span>' +
+      label + '</span><span>' + format(away) + '</span></div><div class="stat-bars" aria-hidden="true">' +
+      bar(home, away) + bar(away, home) + '</div></div>';
+  }).join('');
+  const offers = seasonMarketOffers[mode];
+  seasonMarketSlider.innerHTML = offers.map(seasonMarketCard).join('');
+  seasonMarketSlider.scrollLeft = 0;
+  seasonMarketPages.innerHTML = offers.map(([label], index) =>
+    '<button type="button" aria-label="' + label + '" aria-pressed="' + (index === 0) + '"></button>').join('');
+}
+seasonModeButtons.forEach(button =>
+  button.addEventListener('click', () => renderSeason(button.dataset.seasonMode)));
+renderSeason('per-match');
+
+// Premier League 2026/27 clubs in the prototype's standings order.
+const leagueTeams = [
+  'AFC Bournemouth', 'Arsenal', 'Newcastle', 'Aston Villa', 'Brentford', 'Ipswich',
+  'Brighton', 'Chelsea', 'Coventry City', 'Crystal Palace', 'Everton',
+  'Fulham', 'Hull City', 'Leeds United', 'Liverpool', 'Manchester City',
+  'Manchester United', 'Nottingham Forest', 'Sunderland', 'Tottenham'
+];
+
+find('.league-table tbody').innerHTML = leagueTeams.map((team, index) => {
+  const featured = team === 'Newcastle' || team === 'Ipswich';
+  return '<tr' + (featured ? ' class="featured"' : '') + '><td><div class="table-team">' +
+    '<span class="rank">' + (index + 1) + '</span><span>' + team + '</span></div></td>' +
+    ['11','11','11','11','29/17','+16','23'].map(value => '<td>' + value + '</td>').join('') + '</tr>';
+}).join('');
+
+const homePlayers = [
+  [11,174,'32','Lamb'],[263,174,'9','Robert Lewandowski'],[74,336,'4','West'],[74,229.5,'18','Keynote'],
+  [74,122,'3','Smith'],[74,15,'06','Kinsey'],[137,282.5,'34','Partey'],[137,68.5,'5','Marten'],
+  [263,336,'8','West'],[200,174,'7','Keynote'],[263,14,'35','Smith']
+];
+const awayPlayers = [
+  [477,177,'32','M. Lamb'],[540,222,'31','A. Heard'],[353,339,'8','K. West'],[353,176,'35','A. Smith'],
+  [353,15,'7','M. Keynote'],[414,283,'5','G. Marten'],[414,63,'34','D. Partey'],[540,339,'14','K. West'],
+  [603,169,'27','A. Smith'],[540,116,'6','M. Keynote'],[540,15,'3','K. Kinsey']
+];
+const pitch = find('.pitch-window');
+const lineupTeams = {
+  home: {
+    club:'Newcastle',
+    players:homePlayers,
+    substitutes:['Viktor Gyökeres', 'Kai Havertz', 'Martin Ødegaard', 'Declan Rice']
+  },
+  away: {
+    club:'Ipswich',
+    players:awayPlayers,
+    substitutes:['M. Hayes', 'J. Carter', 'E. Reed', 'D. Shaw']
+  }
+};
+let activeLineupTeam = 'home';
+find('.substitute-columns').innerHTML = Object.entries(lineupTeams).map(([team, {club, substitutes}]) =>
+  '<div class="substitute-column"><h3 id="substitutes-' + team + '">' + club + '</h3>' +
+  '<ul class="substitute-list" aria-labelledby="substitutes-' + team + '">' +
+  substitutes.map((name, index) =>
+    '<li><div>' + name + '</div>' + playerFormChip('shots on target', 'substitute-form-' + team + '-' + index) + '</li>'
+  ).join('') + '</ul></div>'
+).join('');
+for (const [team, {club, players}] of Object.entries(lineupTeams)) {
+  for (const [x, y, number, name] of players) {
+    const id = team + '-' + number;
+    const label = name === 'Robert Lewandowski' ? 'Lewan...' : name;
+    find('.pitch', pitch).insertAdjacentHTML('beforeend',
+      '<button type="button" class="player ' + team + '" data-player="' + id + '" aria-label="' +
+      name + ', ' + club + ', number ' + number + '" style="left:' + x + 'px;top:' + y + 'px"><em>' +
+      number + '</em><span>' + (label.length > 8 ? label.slice(0, 5) + '...' : label) + '</span></button>');
+  }
+}
+const shotOffer = line => line + (line.endsWith('1') ? ' Shot' : ' Shots');
+const playerMarketOptions = [
+  {label:'Shots On Target', stat:'shots on target', offer:line => shotOffer(line) + ' On Target'},
+  {label:'Total Shots', stat:'shots', offer:shotOffer},
+  {label:'Anytime Goalscorer', stat:'goals', offer:() => 'To Score Anytime'},
+  {label:'Assists', stat:'assists', offer:() => 'To Record an Assist'}
+];
+function playerFormChip(stat, tooltipId) {
+  return '<span class="player-form"><button type="button" class="player-form-button" aria-expanded="false" aria-controls="' +
+    tooltipId + '" aria-label="Explain recent stats: 1, 0, 2, 1, 1">' +
+    '<span class="player-form-icon" aria-hidden="true"><i></i><i></i><i></i></span>1 · 0 · 2 · 1 · 1</button>' +
+    '<span class="player-form-tooltip" role="tooltip" id="' + tooltipId + '" hidden>' +
+    'The player’s ' + stat + ' in each of their last five matches, from most recent to oldest.</span></span>';
+}
+const playerMarketRow = ([name, offer, id], stat, tooltipId, selected) =>
+  '<div class="player-market-row" data-player="' + id + '" tabindex="-1"' +
+  (selected ? ' aria-current="true"' : '') + '><div><p>' + name + ' ' + offer + '</p>' +
+  playerFormChip(stat, tooltipId) +
+  '</div><strong>100/1</strong></div>';
+const startingEleven = find('#starting-eleven');
+const startingRows = find('#starting-player-rows');
+const playerMarketSlider = find('.player-market-slider', startingEleven);
+playerMarketSlider.innerHTML = playerMarketOptions.map(({label}, index) =>
+  '<button type="button" aria-pressed="' + (index === 0) + '">' + label + '</button>').join('');
+const playerMarketButtons = all('button', playerMarketSlider);
+const showMore = find('.show-more-players', startingEleven);
+const selectedPlayers = new Map();
+let playerMarket = 0;
+let expandedStartingEleven = false;
+enableHorizontalDrag(playerMarketSlider);
+
+function renderStartingRows() {
+  const {offer, stat} = playerMarketOptions[playerMarket];
+  const {players} = lineupTeams[activeLineupTeam];
+  const offers = players.map(([, , number, name]) => [name, activeLineupTeam + '-' + number]);
+  const selected = selectedPlayers.get(activeLineupTeam);
+  const position = offers.findIndex(([, id]) => id === selected);
+  if (position > 0) offers.unshift(offers.splice(position, 1)[0]);
+  const visibleOffers = expandedStartingEleven ? offers : offers.slice(0, 5);
+  startingRows.innerHTML = visibleOffers.map(([name, id], row) =>
+    playerMarketRow([name, offer('At Least 1'), id], stat, 'player-form-' + row, id === selected)).join('');
+  showMore.textContent = expandedStartingEleven ? 'Show Less' : 'Show More';
+  showMore.setAttribute('aria-expanded', String(expandedStartingEleven));
+}
+
+function renderLineupTeam() {
+  const {club} = lineupTeams[activeLineupTeam];
+  expandedStartingEleven = false;
+  find('#starting-heading').textContent = club + ' - Starting 11';
+  playerMarketSlider.setAttribute('aria-label', club + ' - Starting 11 player markets');
+  renderStartingRows();
+}
+
+showMore.addEventListener('click', () => {
+  expandedStartingEleven = !expandedStartingEleven;
+  renderStartingRows();
+  if (!expandedStartingEleven) showMore.scrollIntoView({block:'nearest'});
+});
+playerMarketButtons.forEach((button, index) => button.addEventListener('click', () => {
+  playerMarketButtons[playerMarket].setAttribute('aria-pressed', 'false');
+  playerMarket = index;
+  button.setAttribute('aria-pressed', 'true');
+  const strip = playerMarketSlider.getBoundingClientRect();
+  const tab = button.getBoundingClientRect();
+  const inset = parseFloat(getComputedStyle(playerMarketSlider).paddingInlineStart);
+  playerMarketSlider.scrollLeft += Math.min(0, tab.left - strip.left - inset) +
+    Math.max(0, tab.right - strip.right + inset);
+  renderStartingRows();
+}));
+renderLineupTeam();
+
+const opener = find('#open-stats');
+const page = find('#match-page');
+const modal = find('#stats-modal');
+const modalScroll = find('.modal-scroll');
+const offersSummary = find('.offers-summary');
+const close = find('.close');
+const backdrop = find('.backdrop');
+const tabs = all('[role=tab]', modal);
+const statsTabs = find('.stats-tabs');
+const h2hNav = find('.h2h-nav');
+const h2hLinks = all('button', h2hNav);
+const h2hSections = h2hLinks.map(button => document.getElementById(button.getAttribute('aria-controls')));
+const teamSwitch = find('.team-switch');
+const teamControls = all('.team-switch [data-team], .pitch-note [data-team]', modal);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function setH2hSection(active) {
+  h2hLinks.forEach((button, index) => {
+    if (index === active) button.setAttribute('aria-current', 'location');
+    else button.removeAttribute('aria-current');
+  });
+}
+h2hLinks.forEach((button, index) => button.addEventListener('click', () => {
+  const offset = h2hSections[index].getBoundingClientRect().top - modalScroll.getBoundingClientRect().top;
+  setH2hSection(index);
+  modalScroll.scrollTo({
+    top:modalScroll.scrollTop + offset - statsTabs.offsetHeight - h2hNav.offsetHeight,
+    behavior:'instant'
+  });
+}));
+modalScroll.addEventListener('scroll', () => {
+  if (find('#h2h').hidden) return;
+  const navBottom = h2hNav.getBoundingClientRect().bottom + 1;
+  const last = h2hSections.length - 1;
+  const atBottom = modalScroll.scrollTop + modalScroll.clientHeight >= modalScroll.scrollHeight - 1;
+  const visibleSection = h2hSections.findLastIndex(section => section.getBoundingClientRect().top <= navBottom);
+  setH2hSection(atBottom ? last : Math.max(visibleSection, 0));
+}, {passive:true});
+function showTab(id) {
+  const summaryScroll = Math.min(modalScroll.scrollTop, offersSummary.offsetHeight);
+  for (const tab of tabs) {
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    const selected = panel.id === id;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    panel.hidden = !selected;
+  }
+  modalScroll.scrollTop = summaryScroll;
+  if (id === 'h2h') setH2hSection(0);
+  if (id === 'lineups') {
+    pitch.scrollLeft = 0;
+    syncTeam();
+  }
+}
+function openStats() {
+  backdrop.hidden = false;
+  modal.hidden = false;
+  modalScroll.scrollTop = 0;
+  showTab('lineups');
+  page.inert = true;
+  modal.classList.add('entering');
+  close.focus({preventScroll:true});
+}
+function closeStats() {
+  const openTooltip = find('.player-form-button[aria-expanded=true]', modal);
+  if (openTooltip) setPlayerTooltip(openTooltip, false);
+  modal.classList.remove('entering');
+  modal.hidden = true;
+  backdrop.hidden = true;
+  page.inert = false;
+  opener.focus({preventScroll:true});
+}
+opener.addEventListener('click', openStats);
+close.addEventListener('click', closeStats);
+function setPlayerTooltip(button, open) {
+  const tooltip = document.getElementById(button.getAttribute('aria-controls'));
+  button.setAttribute('aria-expanded', String(open));
+  tooltip.hidden = !open;
+  tooltip.classList.remove('below');
+  if (open) {
+    button.setAttribute('aria-describedby', tooltip.id);
+    const roomBelow = modalScroll.getBoundingClientRect().bottom - button.getBoundingClientRect().bottom;
+    const aboveTeamTabs = tooltip.getBoundingClientRect().top < teamSwitch.getBoundingClientRect().bottom;
+    tooltip.classList.toggle('below', roomBelow >= tooltip.offsetHeight + 6 || aboveTeamTabs);
+  } else {
+    button.removeAttribute('aria-describedby');
+  }
+}
+modal.addEventListener('click', (event) => {
+  const button = event.target.closest('.player-form-button');
+  const openTooltip = find('.player-form-button[aria-expanded=true]', modal);
+  if (event.target.closest('.player-form-tooltip')) return;
+  if (openTooltip) setPlayerTooltip(openTooltip, false);
+  if (button && button !== openTooltip) setPlayerTooltip(button, true);
+});
+modal.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    const openTooltip = find('.player-form-button[aria-expanded=true]', modal);
+    if (openTooltip) {
+      setPlayerTooltip(openTooltip, false);
+      openTooltip.focus({preventScroll:true});
+      return;
+    }
+    closeStats();
+  }
+  if (event.key !== 'Tab') return;
+  const controls = all('button, summary, [tabindex="0"]', modal)
+    .filter(element => element.tabIndex >= 0 && element.getClientRects().length);
+  if (event.shiftKey && document.activeElement === controls[0]) {
+    event.preventDefault();
+    controls.at(-1).focus();
+  } else if (!event.shiftKey && document.activeElement === controls.at(-1)) {
+    event.preventDefault();
+    controls[0].focus();
+  }
+});
+tabs.forEach((tab, index) => {
+  const activate = () => showTab(tab.getAttribute('aria-controls'));
+  tab.addEventListener('click', activate);
+  tab.addEventListener('keydown', (event) => {
+    const next = {ArrowLeft:(index + tabs.length - 1) % tabs.length, ArrowRight:(index + 1) % tabs.length,
+      Home:0,End:tabs.length - 1}[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tabs[next].click();
+    tabs[next].focus();
+  });
+});
+function syncTeam() {
+  const team = pitch.scrollLeft > awayPitchOffset() / 2 ? 'away' : 'home';
+  if (team === activeLineupTeam) return;
+  activeLineupTeam = team;
+  teamControls.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.team === team)));
+  renderLineupTeam();
+}
+function awayPitchOffset() {
+  return pitch.scrollWidth - pitch.clientWidth;
+}
+for (const button of teamControls) {
+  button.addEventListener('click', () => pitch.scrollTo({
+    left:button.dataset.team === 'away' ? awayPitchOffset() : 0,
+    behavior:reducedMotion.matches ? 'instant' : 'smooth'
+  }));
+}
+pitch.addEventListener('scroll', syncTeam, {passive:true});
+enableHorizontalDrag(pitch);
+pitch.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-player]');
+  if (!button) return;
+
+  const id = button.dataset.player;
+  const team = id.split('-')[0];
+  if (team !== activeLineupTeam) {
+    pitch.scrollLeft = team === 'away' ? awayPitchOffset() : 0;
+    syncTeam();
+  }
+  selectedPlayers.set(activeLineupTeam, id);
+  renderStartingRows();
+  startingEleven.open = true;
+  startingRows.firstElementChild.focus({preventScroll:true});
+  const summaryTop = startingEleven.getBoundingClientRect().top;
+  const scrollTop = modalScroll.getBoundingClientRect().top;
+  modalScroll.scrollTo({
+    top:modalScroll.scrollTop + summaryTop - scrollTop - statsTabs.offsetHeight - teamSwitch.offsetHeight,
+    behavior:reducedMotion.matches ? 'instant' : 'smooth'
+  });
+});
+function enableHorizontalDrag(scroller) {
+  let drag;
+  let dragged = false;
+  scroller.addEventListener('pointerdown', (event) => {
+    dragged = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0 || scroller.scrollWidth <= scroller.clientWidth) return;
+    drag = {id:event.pointerId, x:event.clientX, scroll:scroller.scrollLeft};
+  });
+  scroller.addEventListener('pointermove', (event) => {
+    if (drag?.id !== event.pointerId) return;
+    const distance = drag.x - event.clientX;
+    if (!dragged) {
+      if (Math.abs(distance) < 5) return;
+      dragged = true;
+      scroller.classList.add('dragging');
+      scroller.setPointerCapture(event.pointerId);
+    }
+    scroller.scrollLeft = drag.scroll + distance;
+  });
+  scroller.addEventListener('click', (event) => {
+    if (dragged && event.detail > 0) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, {capture:true});
+  function finishDrag() {
+    drag = undefined;
+    scroller.classList.remove('dragging');
+  }
+  scroller.addEventListener('pointerleave', () => {
+    if (!dragged) finishDrag();
+  });
+  scroller.addEventListener('pointerup', finishDrag);
+  scroller.addEventListener('pointercancel', finishDrag);
+  scroller.addEventListener('lostpointercapture', finishDrag);
+}
+showTab('lineups');
+</script>
+</body>
+</html>
