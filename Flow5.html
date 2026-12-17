@@ -347,7 +347,7 @@
         <div class="pitch-note season-market-pages" id="live-overview-pages" role="group" aria-label="Live overview market pages"></div>
         <div class="panel-title live-match-stats-title"><h2>Match Stats</h2></div>
         <div class="stats-list live-stat-list"></div>
-        <div class="season-market-slider live-market-slider" id="live-shot-markets" role="group" aria-label="Live shot markets"></div>
+        <div class="season-market-slider" id="live-shot-markets" role="group" aria-label="Live shot markets"></div>
         <div class="pitch-note season-market-pages" id="live-shot-pages" role="group" aria-label="Live shot market pages"></div>
       </section>
       <section id="h2h" role="tabpanel" aria-labelledby="tab-h2h" hidden>
@@ -612,7 +612,7 @@ function setupMarketCarousel(slider, pages, expanded) {
 }
 const renderSeasonMarkets = setupMarketCarousel(find('#season-markets'), find('#season .season-market-pages'), true);
 setupMarketCarousel(find('#live-overview-markets'), find('#live-overview-pages'), false)(liveMarketOffers[0]);
-setupMarketCarousel(find('#live-shot-markets'), find('#live-shot-pages'), false)(liveMarketOffers[1]);
+setupMarketCarousel(find('#live-shot-markets'), find('#live-shot-pages'), true)(liveMarketOffers[1]);
 const liveMetrics = [
   ['Expected Goals (xG)', '0.12', '0.03', [30, 60]],
   ['Total Shots', '3', '0', [100, 0]],
