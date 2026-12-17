@@ -153,7 +153,7 @@
 .live-toolbar{height:40px;width:max-content;display:flex;align-items:center;gap:8px;padding:0 9px;margin:12px auto;border-radius:32px;background:#1f223f}
 .live-toolbar button{display:grid;place-items:center;width:29px;height:36px;border-radius:15px}
 .live-toolbar button:hover{background:#ffffff13}
-.toolbar-divider{display:block}
+.toolbar-divider{flex:0 0 1px;height:12px;background:#f4f4f526}
 .live-timeline-card{display:block;position:relative;width:calc(100% - 24px);height:220px;margin-inline:12px;border-radius:8px;background:#1a1e3b;color:white;text-align:left;overflow:hidden}
 .timeline-xg{position:absolute;inset:0 0 auto;height:40px;display:flex;align-items:center;justify-content:center;gap:4px;padding-left:24px;background:linear-gradient(#060a2a26,#00000026);font-size:12px}
 .timeline-xg strong{font-size:18px;font-weight:600}
@@ -252,7 +252,15 @@
           <div class="live-score-centre"><span class="live-pill"><img src="flow5-assets/match-live-dot.svg" alt="">Live <time datetime="PT65M47S">65:47</time></span><span>v</span></div>
           <div class="team"><strong>2</strong>Ipswich</div>
         </div>
-        <div class="live-toolbar" role="group" aria-label="In-play match views"><button type="button" data-open-stats="live" aria-haspopup="dialog" aria-label="Match centre"><img src="flow5-assets/video.svg" alt=""></button><img src="flow5-assets/toolbar-divider.svg" alt="" class="toolbar-divider"><button type="button" data-open-stats="live" aria-haspopup="dialog" aria-label="Match timeline"><img src="flow5-assets/timeline.svg" alt=""></button><img src="flow5-assets/toolbar-divider.svg" alt="" class="toolbar-divider"><button type="button" data-open-stats="lineups" aria-haspopup="dialog" aria-label="Line-Ups"><img src="flow5-assets/lineups.svg" alt=""></button><img src="flow5-assets/toolbar-divider.svg" alt="" class="toolbar-divider"><button type="button" data-open-stats="live" aria-haspopup="dialog" aria-label="Live Stats"><img src="flow5-assets/live-stats.svg" alt=""></button></div>
+        <div class="live-toolbar" role="group" aria-label="In-play match views">
+          <button type="button" data-open-stats="live" aria-haspopup="dialog" aria-label="Match centre"><img src="flow5-assets/video.svg" alt=""></button>
+          <span class="toolbar-divider" aria-hidden="true"></span>
+          <button type="button" data-open-stats="live" aria-haspopup="dialog" aria-label="Match timeline"><img src="flow5-assets/timeline.svg" alt=""></button>
+          <span class="toolbar-divider" aria-hidden="true"></span>
+          <button type="button" data-open-stats="lineups" aria-haspopup="dialog" aria-label="Line-Ups"><img src="flow5-assets/lineups.svg" alt=""></button>
+          <span class="toolbar-divider" aria-hidden="true"></span>
+          <button type="button" data-open-stats="live" aria-haspopup="dialog" aria-label="Live Stats"><img src="flow5-assets/live-stats.svg" alt=""></button>
+        </div>
         <button type="button" class="live-timeline-card" aria-label="Open Live Stats. Newcastle 1, Ipswich 2 at 65 minutes, 47 seconds" aria-haspopup="dialog" data-open-stats="live">
           <span class="timeline-xg"><strong>0.08</strong> xG</span>
           <span class="timeline-team home"><img src="flow5-assets/home-marker.svg" alt="">NEW</span>
