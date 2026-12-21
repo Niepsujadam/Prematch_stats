@@ -51,8 +51,8 @@
 .fixture-result-team:first-of-type .fixture-score{border-radius:3px 3px 0 0}
 .fixture-result-team:last-of-type .fixture-score{border-radius:0 0 3px 3px}
 .recent-fixtures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.substitute-title,.substitute-column h3{padding:8px 12px;background:white;border-bottom:1px solid var(--border);color:var(--line);font-weight:590;letter-spacing:0}
-.substitute-title{display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer}
+.substitute-title,.substitute-column h3{padding:8px 12px;background:white;color:var(--line);font-weight:590;letter-spacing:0}
+.substitute-title{border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer}
 .substitute-title::-webkit-details-marker{display:none}
 .substitute-toggle-icon{position:relative;width:14px;height:14px;color:var(--ink)}
 .substitute-toggle-icon::before,.substitute-toggle-icon::after{content:"";position:absolute;inset:6px 0;height:2px;background:currentColor}
@@ -113,8 +113,8 @@
 .league-position strong{font-size:14px;font-weight:590}
 .league-position span:last-child{text-align:right}
 .fixture-heading{min-height:45px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;border-bottom:1px solid var(--border)}
-.fixture-season-heading{height:auto;min-height:54px;align-items:center;padding:8px 12px}
-.fixture-season-subtitle{display:block;margin-top:3px;color:#546d91;font-size:10px;font-weight:400;line-height:14px}
+.fixture-season-heading{min-height:54px;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:8px 12px}
+.fixture-season-subtitle{margin:0;color:#60646c;font-size:10px;font-weight:400;line-height:14px}
 .fixture-more-wrap{position:relative}
 .fixture-more{min-height:32px;color:var(--action);font-weight:590}
 .fixture-more-tooltip{position:absolute;z-index:1;top:calc(100% + 5px);right:0;width:min(220px,calc(100vw - 32px));padding:8px 10px;border-radius:6px;background:#5c2d91;color:white;font-size:12px;line-height:16px;box-shadow:0 2px 8px #0b183b32}
@@ -254,7 +254,8 @@
         </nav>
         <section id="h2h-meetings" aria-labelledby="h2h-meetings-title">
           <header class="fixture-heading fixture-season-heading">
-            <h2 id="h2h-meetings-title">H2H - Last 5 meetings<span class="fixture-season-subtitle">Seasons 2024/25–2026/27</span></h2>
+            <h2 id="h2h-meetings-title">H2H - Last 5 meetings</h2>
+            <p class="fixture-season-subtitle">Seasons 2024/25–2026/27</p>
           </header>
           <div class="comparison">
             <div class="compare-labels"><strong>Newcastle</strong><span>H2H</span><strong>Ipswich</strong></div>
@@ -265,7 +266,8 @@
         </section>
         <section id="h2h-recent" aria-labelledby="h2h-recent-title">
           <header class="fixture-heading fixture-season-heading">
-            <h2 id="h2h-recent-title">Recent form<span class="fixture-season-subtitle">2026/27 season</span></h2>
+            <h2 id="h2h-recent-title">Recent form</h2>
+            <p class="fixture-season-subtitle">2026/27 season</p>
           </header>
           <div class="comparison recent-comparison">
             <div class="recent-fixtures">
