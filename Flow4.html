@@ -11,15 +11,23 @@
 .prototype{width:min(100%,375px);height:min(100dvh,825px);position:relative;margin:0 auto;background:var(--soft);overflow:hidden;isolation:isolate}
 .page{height:100%;display:flex;flex-direction:column}.masthead,.page-nav,.event{color:white;background:var(--page-navy)}
 .masthead{height:52px;flex:none;display:flex;align-items:center;gap:4px;padding-right:16px}.top-menu{width:48px;display:grid;place-items:center}.wordmark{width:97px;height:20px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:bold;white-space:nowrap}.wordmark i{font-family:Georgia,serif;color:var(--gold)}.utility{margin-left:auto;display:flex;align-items:center;gap:4px}.deposit,.balance{height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;padding:0 12px;white-space:nowrap}.deposit{background:var(--gold);color:var(--ink)}.balance{border:1px solid var(--gold);gap:5px}.search{margin-left:4px}.icon{display:inline-grid;place-items:center;vertical-align:middle;line-height:1}.icon img,.wordmark img{display:block;max-width:100%;max-height:100%}
-.page-scroll,.modal-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}.page-scroll::-webkit-scrollbar,.modal-scroll::-webkit-scrollbar,.categories::-webkit-scrollbar,.pitch-window::-webkit-scrollbar{display:none}
+.page-scroll,.modal-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}.page-scroll::-webkit-scrollbar,.modal-scroll::-webkit-scrollbar,.categories::-webkit-scrollbar,.pitch-window::-webkit-scrollbar,.stats-tabs::-webkit-scrollbar{display:none}
 .event{height:251px}.breadcrumb{height:44px;padding:8px 12px 0;display:flex;align-items:center;gap:8px;color:var(--on-navy);letter-spacing:.08px}.breadcrumb .icon{font-size:20px}.league{height:30px;display:flex;justify-content:center;align-items:center;gap:6px;font-size:16px;font-weight:600}.chevron{width:7px;height:7px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg) translateY(-2px)}
 .match{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;text-align:center}.team{display:grid;justify-items:center;gap:8px;font-size:14px;line-height:18px;font-weight:600;letter-spacing:.12px}.crest{width:35px;height:35px;display:grid;place-items:center;border:2px solid #fce1a4;border-radius:50%;font-size:8px;line-height:1;color:white;background:linear-gradient(#464646,#000)}.crest.away{background:linear-gradient(#174195,#102d69)}.time{font-size:12px;line-height:18px;padding-top:2px;color:white;white-space:nowrap}.channel{color:var(--on-navy)}.versus{display:block;margin-top:5px;color:white;font-weight:600}.match.page-match{height:75px;padding-inline:24px}.page-match .team{gap:8px}.form{height:2px;width:44px;margin-top:-4px;background:repeating-linear-gradient(90deg,#00b26b 0 8px,#090b28 8px 9px,#00b26b 9px 17px,#090b28 17px 18px,#ff505a 18px 26px,#090b28 26px 27px,#ff505a 27px 35px,#090b28 35px 36px,#a6afbd 36px 44px)}.form.away{background:linear-gradient(90deg,#00b26b 0 20%,#90a0bd 20% 40%,#ff505a 40% 60%,#00b26b 60% 80%,#90a0bd 80%)}
 .stats-trigger{height:32px;display:flex;align-items:center;gap:8px;padding:0 16px;margin:8px auto 12px;border-radius:24px;background:#282b47;color:#fff;font-weight:600}.pulse{width:16px;height:14px}.categories{height:50px;display:flex;align-items:stretch;overflow:auto;scrollbar-width:none;color:var(--on-navy)}.categories>span{display:grid;place-items:center;padding:0 12px;position:relative;font-size:14px;white-space:nowrap}.categories .current{color:white;font-weight:600}.current:after,.stats-tabs [aria-selected=true]:after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-left:10px solid transparent;border-right:10px solid transparent;border-bottom:6px solid white}
 .markets{display:grid;gap:8px;padding:12px 11px 18px;background:var(--soft)}.builder,.market{background:white;border:1px solid #eaebed;border-radius:6px}.builder{min-height:78px;display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:8px;padding:12px;margin-bottom:3px;box-shadow:0 0 7px #0b183b20}.builder-icon{width:48px;height:48px;border-radius:5px;background:var(--page-navy);color:#1890ff;font-size:31px}.builder p{color:#57749e;line-height:16px}.builder .view{display:grid;place-items:center;background:var(--action);color:white;height:36px;width:60px;border-radius:4px}
 .market{padding:0 12px 14px}.market summary,.player-markets summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer}.market summary::-webkit-details-marker,.player-markets summary::-webkit-details-marker{display:none}.market summary{min-height:48px;padding:9px 0 3px}.market summary:after,.player-markets summary:after{content:"";width:14px;height:2px;background:currentColor;flex:none}.market:not([open]) summary:after,.player-markets:not([open]) summary:after{content:"+";width:auto;height:auto;background:none;font-size:18px}.choices{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;text-align:center;line-height:16px}.choice span,.choice strong{display:grid;place-items:center}.choice span{height:27px}.choice strong,.fixture-price{height:44px;background:var(--grey);border-right:1px solid white;font-weight:600}.choice:first-child strong,.fixture-price:first-child{border-radius:4px 0 0 4px}.choice:last-child strong,.fixture-price:last-child{border:0;border-radius:0 4px 4px 0}.page-nav{margin-top:auto;flex:none;height:58px;display:grid;grid-template-columns:repeat(5,1fr);font-size:10px}.page-nav>span{display:grid;align-content:center;justify-items:center;gap:4px}.page-nav .icon{font-size:18px;width:18px;height:18px;color:white}
 .backdrop{position:absolute;inset:0;background:#0008;z-index:1}.stats-modal{--stats-tabs-height:50px;--team-switch-height:64px;--h2h-nav-height:48px;position:absolute;z-index:2;inset:auto 0 0;height:min(750px,100%);background:white;border-radius:12px 12px 0 0;overflow:hidden;display:flex;flex-direction:column}.stats-modal.entering{animation:slide-in .3s linear both}@keyframes slide-in{from{transform:translateY(100%)}to{transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.stats-modal.entering{animation:none}}
-.stats-header,.offers-summary,.stats-tabs{background:var(--navy);color:white}.stats-header{flex:none}.offers-summary{padding-bottom:25px}.modal-title{height:62px;padding:0 22px;display:flex;align-items:center;justify-content:space-between}.close{width:30px;height:30px;border-radius:50%;background:#00143c;color:var(--on-navy);display:grid;place-items:center;position:relative}.offers-summary .match{padding:0 21px;grid-template-columns:1fr 1fr 1fr;height:73px}.offers-summary .time{padding-top:8px}.offers-summary .market-period{text-align:center;margin:2px 0 12px;line-height:16px;font-weight:600}.modal-prices{margin:0 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px}.modal-price{height:44px;background:var(--blue);border-radius:4px;display:grid;place-content:center;text-align:center;font-size:12px;line-height:14px}.modal-price small{color:var(--on-navy);line-height:12px}.modal-price strong{font-weight:600}
-.stats-tabs{position:sticky;top:0;z-index:3;height:var(--stats-tabs-height);padding-inline:4px;display:grid;grid-template-columns:repeat(4,1fr)}.stats-tabs button{position:relative;color:var(--on-navy);font-size:14px;letter-spacing:.1px}.stats-tabs [aria-selected=true]{color:white;font-weight:600}
+.stats-header,.offers-summary{background:var(--navy);color:white}.stats-header{flex:none}.offers-summary{padding-bottom:25px}.modal-title{height:62px;padding:0 22px;display:flex;align-items:center;justify-content:space-between}.close{width:30px;height:30px;border-radius:50%;background:#00143c;color:var(--on-navy);display:grid;place-items:center;position:relative}.offers-summary .match{padding:0 21px;grid-template-columns:1fr 1fr 1fr;height:73px}.offers-summary .time{padding-top:8px}.offers-summary .market-period{text-align:center;margin:2px 0 12px;line-height:16px;font-weight:600}.modal-prices{margin:0 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px}.modal-price{height:44px;background:var(--blue);border-radius:4px;display:grid;place-content:center;text-align:center;font-size:12px;line-height:14px}.modal-price small{color:var(--on-navy);line-height:12px}.modal-price strong{font-weight:600}
+.stats-tabs{background:var(--page-navy);color:white;position:sticky;top:0;z-index:3;height:var(--stats-tabs-height);display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.stats-tabs button{position:relative;flex:0 0 auto;padding-inline:clamp(8px,3.2vw,12px);color:var(--on-navy);font-size:14px;line-height:16px;white-space:nowrap}
+.stats-tabs #tab-h2h{flex-basis:20%}
+.stats-tabs #tab-season{flex-basis:19%}
+.stats-tabs #tab-player-zone{flex-basis:28%}
+.stats-tabs #tab-lineups{flex-basis:24.5%}
+.stats-tabs.dragging{cursor:grabbing;user-select:none}
+.stats-tabs.dragging button{cursor:inherit}
+.stats-tabs [aria-selected=true]{color:white;font-weight:590}
 .modal-scroll{flex:1;scroll-padding-top:var(--stats-tabs-height)}
 .modal-scroll:has(#lineups:not([hidden])){scroll-padding-top:calc(var(--stats-tabs-height) + var(--team-switch-height))}
 .panel-title{height:41px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}.panel-title strong{color:#f05b13;font-weight:600;font-size:12px}
@@ -27,10 +35,10 @@
 .lineup-title strong{line-height:20px}
 .lineup-title p{margin-top:3px;color:#60646c;font-size:12px;line-height:16px}
 .league-table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:calc(100% - 12px);margin:6px;font-size:12px;line-height:16px}.league-table th{height:40px;color:white;background:#172e5c;font-weight:400;text-align:center}.league-table th:first-child{text-align:left;padding-left:22px;border-radius:8px 0 0 0}.league-table th:last-child{border-radius:0 8px 0 0}.league-table td{height:49px;text-align:center;border-bottom:1px solid var(--border);padding:0}.league-table td:first-child{text-align:left}.table-team{display:flex;align-items:center;padding-right:4px}.rank{flex:none;width:26px;padding-left:8px}.league-table .featured td{background:var(--grey)}.league-table .featured td:first-child{box-shadow:inset 4px 0 #1890ff;padding-left:12px}
-.comparison{padding:0 12px;font-size:12px}.compare-labels,.legend,.results,.league-position{display:flex;justify-content:space-between;align-items:center}.compare-labels{height:40px}.win-bar{display:flex;gap:3px;height:7px;border-radius:5px;overflow:hidden}.win-bar>*{background:var(--blue)}.win-bar .draw{background:#b5b7bb}.legend{height:53px;border-bottom:1px solid var(--border)}.legend>span{display:flex;gap:5px;align-items:center;font-size:10px;line-height:14px}.legend b{display:grid;place-items:center;color:white;background:var(--blue);height:26px;width:26px;border-radius:2px;font-size:12px}.legend .draw b{background:#b5b7bb}.results{height:42px;padding-top:8px}.form-chips{display:flex;gap:2px}.form-chips b{width:20px;height:20px;display:grid;place-items:center;border-radius:2px;color:white;font-size:12px;background:#a2acc0}.form-chips .lost{background:#f83d49}.form-chips .won{background:#23985d}.recent-order{height:23px;font-size:12px;line-height:16px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:6px}.recent-order b{color:#7989af;font-size:15px;line-height:12px}.league-position{height:44px;border-bottom:1px solid var(--border)}.league-position b{font-size:14px}.fixture{min-height:63px;display:grid;grid-template-columns:46% 1fr;gap:8px;padding:10px 12px 6px;border-bottom:1px solid #ebebeb;line-height:16px}.fixture time,.fixture small{display:block;color:#58739e;font-size:12px;line-height:16px}.fixture .boost{margin-top:8px;border-radius:3px;background:var(--gold);font-size:10px;font-weight:600;padding:1px 8px;display:inline-block}.fixture-prices{display:grid;grid-template-columns:repeat(3,1fr);height:44px}.fixture-price{display:grid;place-items:center}
-.probability{padding:24px 12px 18px}.probability-labels{font-size:12px;display:flex;justify-content:space-between;line-height:16px;margin-bottom:4px}.probability-bar{display:grid;grid-template-columns:32fr 68fr;gap:3px;height:26px;text-align:center;align-items:stretch}.probability-bar b{display:grid;place-items:center;background:var(--blue);color:white;border-radius:2px;font-size:12px;font-weight:600}.probability-bar .lower-rate{background:var(--action)}.season-title{min-height:53px;padding:8px 12px;border-bottom:1px solid var(--border)}.season-title p{color:#57749e;font-size:12px;line-height:16px}.segments{height:48px;background:var(--soft);display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px;color:#45618c}.segments button,.segments span{border-radius:8px;display:grid;place-items:center;line-height:16px;text-align:center}.segments button{font-weight:600}.segments [aria-pressed=true],.segments .selected{color:var(--action);background:white;box-shadow:0 1px 5px #23355816}.team-switch button{font-size:12px}
+.comparison{padding:0 12px;font-size:12px}.compare-labels,.legend,.results{display:flex;justify-content:space-between;align-items:center}.compare-labels{height:40px}.win-bar{display:flex;gap:3px;height:7px;border-radius:5px;overflow:hidden}.win-bar>*{background:var(--blue)}.win-bar .draw{background:#b5b7bb}.legend{height:53px;border-bottom:1px solid var(--border)}.legend>span{display:flex;gap:5px;align-items:center;font-size:10px;line-height:14px}.legend b{display:grid;place-items:center;color:white;background:var(--blue);height:26px;width:26px;border-radius:2px;font-size:12px}.legend .draw b{background:#b5b7bb}.results{height:42px;padding-top:8px}.form-chips{display:flex;gap:2px}.form-chips b{width:20px;height:20px;display:grid;place-items:center;border-radius:2px;color:white;font-size:12px;background:#a2acc0}.form-chips .lost{background:#f83d49}.form-chips .won{background:#23985d}.recent-order{height:23px;font-size:12px;line-height:16px;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:6px}.recent-order b{color:#7989af;font-size:15px;line-height:12px}.fixture{min-height:63px;display:grid;grid-template-columns:46% 1fr;gap:8px;padding:10px 12px 6px;border-bottom:1px solid #ebebeb;line-height:16px}.fixture time,.fixture small{display:block;color:#58739e;font-size:12px;line-height:16px}.fixture .boost{margin-top:8px;border-radius:3px;background:var(--gold);font-size:10px;font-weight:600;padding:1px 8px;display:inline-block}.fixture-prices{display:grid;grid-template-columns:repeat(3,1fr);height:44px}.fixture-price{display:grid;place-items:center}
+.probability{padding:24px 12px 17px}.probability-labels{font-size:12px;font-weight:600;display:flex;justify-content:space-between;line-height:16px;margin-bottom:4px}.probability-bar{display:grid;grid-template-columns:30.2fr 69.8fr;gap:3px;height:26px;text-align:center;align-items:stretch}.probability-bar b{display:grid;place-items:center;background:var(--blue);color:white;border-radius:2px;font-size:12px;font-weight:500;line-height:16px}.probability-bar .lower-rate{background:var(--action)}.season-title{display:grid;gap:2px;padding:12px 12px 9px;border-bottom:1px solid var(--border)}.season-title p{color:#57749e;font-size:12px;line-height:16px}.segments{height:48px;background:var(--soft);display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px;color:#45618c}.segments button,.segments span{border-radius:8px;display:grid;place-items:center;line-height:16px;text-align:center}.segments button{font-weight:600}.segments [aria-pressed=true],.segments .selected{color:var(--action);background:white;box-shadow:0 1px 5px #23355816}.team-switch button{font-size:12px}
 .team-switch{position:sticky;top:var(--stats-tabs-height);z-index:2;height:var(--team-switch-height)}.stats-list{padding:12px 24px 8px}.stat-row{height:56px;display:grid;align-content:center;gap:5px}.stat-labels,.stat-bars{display:flex;justify-content:space-between;align-items:center}.stat-bars{gap:12px}.stat-bars span{display:block;position:relative;height:8px;border-radius:8px;background:#d3d1d6;width:50%;overflow:hidden}.stat-bars i{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:8px}.stat-bars span:first-child i{right:0;left:auto}.stat-bars .less{background:#b5b7bb}
-.pitch-window{filter:drop-shadow(0 3px 8px #0b183b33);overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;cursor:grab}.pitch-window.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}.pitch-track{position:relative;width:max-content;padding-inline:6px}.pitch{height:400px;width:676px;position:relative;border-radius:8px;background:var(--ink);overflow:hidden}.snap-end{position:absolute;right:0;width:1px;height:1px;scroll-snap-align:end}.snap-start{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
+.pitch-window{filter:drop-shadow(0 3px 8px #0b183b33);overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;cursor:grab}.pitch-window.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}.pitch-track{position:relative;width:max-content;padding-inline:6px}.pitch{width:600px;aspect-ratio:3 / 2;position:relative;border-radius:8px;background:var(--ink);overflow:hidden}.snap-end{position:absolute;right:0;width:1px;height:1px;scroll-snap-align:end}.snap-start{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
 .player{position:absolute;width:58px;display:grid;justify-items:center;gap:5px;color:white}.pitch-window.dragging .player{cursor:grabbing}.player em{display:grid;place-items:center;border-radius:50%;height:24px;width:24px;background:#b62d35;border:1px solid #f7a6b2;font-style:normal;font-size:12px;font-weight:600}.player.away em{background:#285fab;border-color:#75a6fc}.player span{width:58px;height:18px;border-radius:5px;background:var(--blue);display:grid;place-items:center;font-size:12px;white-space:nowrap;overflow:hidden}.pitch-note{height:26px;display:flex;justify-content:center;align-items:center;background:#f8f9fa}.pitch-note button{width:20px;height:100%;display:grid;place-items:center}.pitch-note button::after{content:"";height:2px;width:16px;border-radius:2px;background:#a8b5c9}.pitch-note button[aria-pressed=true]::after{background:var(--blue)}.player-markets summary{height:41px;padding:0 12px;background:var(--soft)}.player-market-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:57px;padding:6px 12px 7px}.player-market-row p{line-height:17px}.player-market-row small{color:var(--muted)}.player-market-row strong{display:grid;place-items:center;min-width:60px;height:44px;background:var(--grey);border-radius:4px}
 .player-market-slider{display:flex;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;padding:6px;border-bottom:1px solid var(--border);scrollbar-width:none;cursor:grab;user-select:none}
 .player-market-slider::-webkit-scrollbar{display:none}
@@ -78,7 +86,10 @@
 .player-market-row[aria-current=true]{background:var(--grey);box-shadow:inset 4px 0 #1890ff}
 .player-market-row[aria-current=true] > strong,.player-market-row[aria-current=true] .player-form-button{background:white}
 .modal-scroll > [role=tabpanel]{padding-bottom:60px;background:white}
-.modal-scroll:has(#h2h:not([hidden])){scroll-padding-top:calc(var(--stats-tabs-height) + var(--h2h-nav-height))}
+.modal-scroll:has(#h2h:not([hidden]),#player-zone:not([hidden])){scroll-padding-top:calc(var(--stats-tabs-height) + var(--h2h-nav-height))}
+.player-zone-teams{position:sticky;top:var(--stats-tabs-height);z-index:2}
+#player-zone .player-markets summary{background:white;border-bottom:1px solid var(--border)}
+#player-zone > section + section{margin-top:16px}
 .h2h-nav{position:sticky;top:var(--stats-tabs-height);z-index:2;height:var(--h2h-nav-height);grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .h2h-nav [aria-current=location]{color:var(--action);background:white;box-shadow:0 1px 6px #171f331a}
 #h2h .comparison{padding:12px 12px 6px}
@@ -110,10 +121,14 @@
 .breadcrumb img,.league img{display:block;flex:none}
 .pulse{object-fit:contain}
 .categories .current::after,.stats-tabs [aria-selected=true]::after{width:20px;height:6px;border:0;background:url("flow4-assets/flow4/CarouselArrow.svg") center no-repeat}
-.pitch-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;user-select:none}
-.league-position{min-height:48px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 12px;border-bottom:1px solid var(--border)}
+.pitch-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none;user-select:none}
+.league-position{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;padding:12px;line-height:16px}
 .league-position strong{font-size:14px;font-weight:590}
-.league-position span:last-child{text-align:right}
+.league-position p{display:grid;gap:3px}
+.league-position p:last-child{text-align:right}
+#season .panel-title{height:auto;min-height:41px;padding:12px 12px 9px}
+#season > .stats-list{padding:12px 24px 16px}
+#season > .segments,#season > .stats-list{background:#f5f6f7}
 .fixture-heading{min-height:45px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;border-bottom:1px solid var(--border)}
 .fixture-season-heading{min-height:54px;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:8px 12px}
 .fixture-season-subtitle{margin:0;color:#60646c;font-size:12px;font-weight:400;line-height:14px}
@@ -243,10 +258,11 @@
         <div class="modal-prices"><span class="modal-price"><small>Home</small><strong>XXX/X</strong></span><span class="modal-price"><small>Draw</small><strong>XXX/X</strong></span><span class="modal-price"><small>Away</small><strong>XXX/X</strong></span></div>
       </div>
       <div class="stats-tabs" role="tablist" aria-label="Advanced Stats">
-        <button type="button" role="tab" id="tab-h2h" aria-controls="h2h">Team stats</button>
+        <button type="button" role="tab" id="tab-h2h" aria-controls="h2h">Team</button>
         <button type="button" role="tab" id="tab-season" aria-controls="season">Season</button>
-        <button type="button" role="tab" id="tab-table" aria-controls="table">Table</button>
+        <button type="button" role="tab" id="tab-player-zone" aria-controls="player-zone">Player Zone</button>
         <button type="button" role="tab" id="tab-lineups" aria-controls="lineups">Line-Ups</button>
+        <button type="button" role="tab" id="tab-table" aria-controls="table">Table</button>
       </div>
       <section id="h2h" role="tabpanel" aria-labelledby="tab-h2h" hidden>
         <nav class="segments h2h-nav" aria-label="Team stats sections">
@@ -295,9 +311,13 @@
       <section id="season" role="tabpanel" aria-labelledby="tab-season" hidden>
         <div class="panel-title"><h2>Win Rate</h2></div>
         <div class="probability"><div class="probability-labels"><span>Newcastle</span><span>Ipswich</span></div><div class="probability-bar" role="group" aria-label="Newcastle 32%, Ipswich 41%"><b class="lower-rate">32%</b><b>41%</b></div></div>
-        <div class="league-position">
-          <span id="season-home-rank"></span><span>League Position</span><span id="season-away-rank"></span>
-        </div>
+        <section aria-labelledby="season-league-position-title">
+          <div class="panel-title"><h2 id="season-league-position-title">League Position</h2></div>
+          <div class="league-position">
+            <p><span id="season-home-rank"></span><span>English Premier League</span></p>
+            <p><span id="season-away-rank"></span><span>English Premier League</span></p>
+          </div>
+        </section>
         <div class="season-title"><h2>Season Statistics</h2><p>Premier League · 2026/27 · <span id="season-match-count"></span> matches played</p></div>
         <div class="segments" role="group" aria-label="Season statistics display">
           <button type="button" data-season-mode="per-match" aria-pressed="true">Per Match</button>
@@ -306,6 +326,12 @@
         <div class="stats-list"></div>
         <div id="season-markets" class="season-market-slider" role="group" aria-label="Season market cards"></div>
         <div class="pitch-note season-market-pages" role="group" aria-label="Season market pages"></div>
+      </section>
+      <section id="player-zone" role="tabpanel" aria-labelledby="tab-player-zone" hidden>
+        <div class="segments player-zone-teams" role="group" aria-label="Player Zone teams">
+          <button type="button" aria-controls="player-zone-home" aria-pressed="true">Newcastle</button>
+          <button type="button" aria-controls="player-zone-away" aria-pressed="false">Ipswich</button>
+        </div>
       </section>
       <section id="table" role="tabpanel" aria-labelledby="tab-table" hidden>
         <div class="panel-title"><h2 id="standings-title">Premier League · 2026/27</h2></div>
@@ -546,7 +572,8 @@ const leagueTeams = [
 
 for (const [side, team] of [['home', 'Newcastle'], ['away', 'Ipswich']]) {
   find('#season-' + side + '-rank').innerHTML =
-    '<strong>' + (leagueTeams.indexOf(team) + 1) + '</strong> / ' + leagueTeams.length;
+    '<span class="visually-hidden">' + team + ': </span><strong>' +
+    (leagueTeams.indexOf(team) + 1) + '</strong> / ' + leagueTeams.length;
 }
 
 find('.league-table tbody').innerHTML = leagueTeams.map((team, index) => {
@@ -557,14 +584,14 @@ find('.league-table tbody').innerHTML = leagueTeams.map((team, index) => {
 }).join('');
 
 const homePlayers = [
-  [11,174,'32','Lamb','GK'],[263,174,'9','Robert Lewandowski','ST'],[74,336,'4','West','RB'],[74,229.5,'18','Keynote','CB'],
-  [74,122,'3','Smith','CB'],[74,15,'06','Kinsey','LB'],[137,282.5,'34','Partey','DM'],[137,68.5,'5','Marten','DM'],
-  [263,336,'8','West','RW'],[200,174,'7','Keynote','AM'],[263,14,'35','Smith','LW']
+  [19,174,'32','Lamb','GK'],[271,174,'9','Robert Lewandowski','ST'],[82,336,'4','West','RB'],[82,229.5,'18','Keynote','CB'],
+  [82,122,'3','Smith','CB'],[82,15,'06','Kinsey','LB'],[145,282.5,'34','Partey','DM'],[145,68.5,'5','Marten','DM'],
+  [271,336,'8','West','RW'],[208,174,'7','Keynote','AM'],[271,14,'35','Smith','LW']
 ];
 const awayPlayers = [
-  [477,177,'32','M. Lamb','AM'],[540,222,'31','A. Heard','CB'],[353,339,'8','K. West','LW'],[353,176,'35','A. Smith','ST'],
-  [353,15,'7','M. Keynote','RW'],[414,283,'5','G. Marten','DM'],[414,63,'34','D. Partey','DM'],[540,339,'14','K. West','LB'],
-  [603,169,'27','A. Smith','GK'],[540,116,'6','M. Keynote','CB'],[540,15,'3','K. Kinsey','RB']
+  [434,177,'32','M. Lamb','AM'],[479,225,'31','A. Heard','CB'],[344,339,'8','K. West','LW'],[344,176,'35','A. Smith','ST'],
+  [344,15,'7','M. Keynote','RW'],[389,283,'5','G. Marten','DM'],[389,63,'34','D. Partey','DM'],[479,339,'14','K. West','LB'],
+  [523,169,'27','A. Smith','GK'],[479,116,'6','M. Keynote','CB'],[479,15,'3','K. Kinsey','RB']
 ];
 const pitch = find('.pitch-window');
 const lineupTeams = {
@@ -633,7 +660,7 @@ const playerMarketRow = ([name, offer, id, number, position, team], stat, toolti
   '<div class="player-market-row" data-player="' + id + '" tabindex="-1"' +
   (selected ? ' aria-current="true"' : '') + '><div><p class="player-market-name">' +
   '<span class="player-lineup-badge ' + team + '">' +
-  '<span class="player-shirt-number"><span class="visually-hidden">Shirt number </span>' + number + '</span>' +
+  (number ? '<span class="player-shirt-number"><span class="visually-hidden">Shirt number </span>' + number + '</span>' : '') +
   '<abbr class="player-lineup-position" title="' + positionNames[position] + '">' + position + '</abbr></span>' +
   '<span>' + name + ' ' + offer + '</span></p>' +
   playerFormChip(stat, tooltipId) +
@@ -641,12 +668,26 @@ const playerMarketRow = ([name, offer, id, number, position, team], stat, toolti
 const startingEleven = find('#starting-eleven');
 const startingRows = find('#starting-player-rows');
 const playerMarketSlider = find('.player-market-slider', startingEleven);
-playerMarketSlider.innerHTML = playerMarketOptions.map(({label}, index) =>
-  '<button type="button" aria-pressed="' + (index === 0) + '">' + label + '</button>').join('');
-const playerMarketButtons = all('button', playerMarketSlider);
+function bindPlayerMarketSlider(slider, onChange) {
+  slider.innerHTML = playerMarketOptions.map(({label}, index) =>
+    '<button type="button" aria-pressed="' + (index === 0) + '">' + label + '</button>').join('');
+  const buttons = all('button', slider);
+  let activeIndex = 0;
+  enableHorizontalDrag(slider);
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    buttons[activeIndex].setAttribute('aria-pressed', 'false');
+    activeIndex = index;
+    button.setAttribute('aria-pressed', 'true');
+    const strip = slider.getBoundingClientRect();
+    const tab = button.getBoundingClientRect();
+    const inset = parseFloat(getComputedStyle(slider).paddingInlineStart);
+    slider.scrollLeft += Math.min(0, tab.left - strip.left - inset) +
+      Math.max(0, tab.right - strip.right + inset);
+    onChange(index);
+  }));
+}
 const selectedPlayers = new Map();
 let playerMarket = 0;
-enableHorizontalDrag(playerMarketSlider);
 
 function renderStartingRows() {
   const {offer, stat} = playerMarketOptions[playerMarket];
@@ -668,18 +709,55 @@ function renderLineupTeam() {
   renderStartingRows();
 }
 
-playerMarketButtons.forEach((button, index) => button.addEventListener('click', () => {
-  playerMarketButtons[playerMarket].setAttribute('aria-pressed', 'false');
+bindPlayerMarketSlider(playerMarketSlider, index => {
   playerMarket = index;
-  button.setAttribute('aria-pressed', 'true');
-  const strip = playerMarketSlider.getBoundingClientRect();
-  const tab = button.getBoundingClientRect();
-  const inset = parseFloat(getComputedStyle(playerMarketSlider).paddingInlineStart);
-  playerMarketSlider.scrollLeft += Math.min(0, tab.left - strip.left - inset) +
-    Math.max(0, tab.right - strip.right + inset);
   renderStartingRows();
-}));
+});
 renderLineupTeam();
+
+const playerZone = find('#player-zone');
+for (const [team, {club, players, substitutes}] of Object.entries(lineupTeams)) {
+  const section = document.createElement('section');
+  section.id = 'player-zone-' + team;
+  section.setAttribute('aria-labelledby', section.id + '-title');
+  section.innerHTML =
+    '<details class="player-markets" open><summary><h2 id="' + section.id + '-title">' +
+      club + ' Starting 11</h2></summary>' +
+      '<div class="player-market-slider" role="group" aria-label="' + club + ' player markets"></div>' +
+      '<p class="starter-label">Player</p><div class="player-market-rows"></div></details>' +
+    '<details class="player-markets" open><summary><h2>Substitutes</h2></summary>' +
+      '<div class="player-market-rows" id="' + section.id + '-substitutes"></div>' +
+      '<button type="button" class="substitute-show-more" aria-controls="' + section.id +
+      '-substitutes" aria-expanded="false">Show More</button></details>';
+  playerZone.append(section);
+
+  const [starterRows, substituteRows] = all('.player-market-rows', section);
+  const showMore = find('.substitute-show-more', section);
+  showMore.hidden = substitutes.length <= 3;
+  function updateSubstituteVisibility() {
+    const expanded = showMore.getAttribute('aria-expanded') === 'true';
+    Array.from(substituteRows.children).slice(3).forEach(row => { row.hidden = !expanded; });
+  }
+  showMore.addEventListener('click', () => {
+    const expanded = showMore.getAttribute('aria-expanded') === 'false';
+    showMore.setAttribute('aria-expanded', String(expanded));
+    showMore.textContent = expanded ? 'Show Less' : 'Show More';
+    updateSubstituteVisibility();
+  });
+
+  const renderRows = index => {
+    const {offer, stat} = playerMarketOptions[index];
+    starterRows.innerHTML = players.map(([, , number, name, role], row) =>
+      playerMarketRow([name, offer('At Least 1'), team + '-' + number, number, role, team],
+        stat, section.id + '-starter-form-' + row, false)).join('');
+    substituteRows.innerHTML = substitutes.map(([name, role], row) =>
+      playerMarketRow([name, offer('At Least 1'), team + '-sub-' + row, null, role, team],
+        stat, section.id + '-substitute-form-' + row, false)).join('');
+    updateSubstituteVisibility();
+  };
+  bindPlayerMarketSlider(find('.player-market-slider', section), renderRows);
+  renderRows(0);
+}
 
 const opener = find('#open-stats');
 const page = find('#match-page');
@@ -690,12 +768,34 @@ const close = find('.close');
 const backdrop = find('.backdrop');
 const tabs = all('[role=tab]', modal);
 const statsTabs = find('.stats-tabs');
+enableHorizontalDrag(statsTabs);
 const h2hNav = find('.h2h-nav');
 const h2hLinks = all('button', h2hNav);
 const h2hSections = all('#h2h > [id]');
 const teamSwitch = find('.team-switch');
 const teamControls = all('.team-switch [data-team], .pitch-note [data-team]', modal);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const playerZoneTeams = find('.player-zone-teams', playerZone);
+const playerZoneLinks = all('button', playerZoneTeams);
+const playerZoneSections = playerZoneLinks.map(button =>
+  document.getElementById(button.getAttribute('aria-controls')));
+playerZoneLinks.forEach((button, index) => button.addEventListener('click', () => {
+  const offset = playerZoneSections[index].getBoundingClientRect().top -
+    modalScroll.getBoundingClientRect().top;
+  modalScroll.scrollTo({
+    top:modalScroll.scrollTop + offset - statsTabs.offsetHeight - playerZoneTeams.offsetHeight,
+    behavior:reducedMotion.matches ? 'instant' : 'smooth'
+  });
+}));
+modalScroll.addEventListener('scroll', () => {
+  if (playerZone.hidden) return;
+  const navBottom = playerZoneTeams.getBoundingClientRect().bottom + 1;
+  const active = Math.max(0, playerZoneSections.findLastIndex(section =>
+    section.getBoundingClientRect().top <= navBottom));
+  playerZoneLinks.forEach((button, index) => {
+    button.setAttribute('aria-pressed', String(index === active));
+  });
+}, {passive:true});
 function setH2hSection(activeId) {
   h2hLinks.forEach(button => {
     if (button.getAttribute('aria-controls') === activeId) button.setAttribute('aria-current', 'location');
@@ -728,6 +828,11 @@ function showTab(id) {
     tab.setAttribute('aria-selected', String(selected));
     tab.tabIndex = selected ? 0 : -1;
     panel.hidden = !selected;
+    if (selected) {
+      const strip = statsTabs.getBoundingClientRect();
+      const bounds = tab.getBoundingClientRect();
+      statsTabs.scrollLeft += Math.min(0, bounds.left - strip.left) + Math.max(0, bounds.right - strip.right);
+    }
   }
   modalScroll.scrollTop = summaryScroll;
   if (id === 'h2h') setH2hSection(h2hSections[0].id);
@@ -740,6 +845,7 @@ function openStats() {
   backdrop.hidden = false;
   modal.hidden = false;
   modalScroll.scrollTop = 0;
+  statsTabs.scrollLeft = 0;
   showTab('h2h');
   page.inert = true;
   modal.classList.add('entering');
@@ -890,7 +996,7 @@ function enableHorizontalDrag(scroller) {
   scroller.addEventListener('pointercancel', finishDrag);
   scroller.addEventListener('lostpointercapture', finishDrag);
 }
-showTab('lineups');
+showTab('h2h');
 </script>
 </body>
 </html>
