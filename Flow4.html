@@ -87,7 +87,10 @@
 .player-market-row[aria-current=true] > strong,.player-market-row[aria-current=true] .player-form-button{background:white}
 .modal-scroll > [role=tabpanel]{padding-bottom:60px;background:white}
 .modal-scroll:has(#h2h:not([hidden]),#player-zone:not([hidden])){scroll-padding-top:calc(var(--stats-tabs-height) + var(--h2h-nav-height))}
-.player-zone-teams{position:sticky;top:var(--stats-tabs-height);z-index:2}
+.player-zone-teams{position:sticky;top:var(--stats-tabs-height);height:var(--h2h-nav-height);z-index:2}
+.player-zone-markets{position:sticky;top:calc(var(--stats-tabs-height) + var(--h2h-nav-height));z-index:1;background:white}
+.player-zone-starters-toggle{display:flex;width:100%;min-height:41px;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid var(--border);text-align:left}
+.player-zone-starters-toggle[aria-expanded=true] .substitute-toggle-icon::after{display:none}
 #player-zone .player-markets summary{background:white;border-bottom:1px solid var(--border)}
 #player-zone > section + section{margin-top:16px}
 .h2h-nav{position:sticky;top:var(--stats-tabs-height);z-index:2;height:var(--h2h-nav-height);grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -721,16 +724,27 @@ for (const [team, {club, players, substitutes}] of Object.entries(lineupTeams)) 
   section.id = 'player-zone-' + team;
   section.setAttribute('aria-labelledby', section.id + '-title');
   section.innerHTML =
-    '<details class="player-markets" open><summary><h2 id="' + section.id + '-title">' +
-      club + ' Starting 11</h2></summary>' +
-      '<div class="player-market-slider" role="group" aria-label="' + club + ' player markets"></div>' +
-      '<p class="starter-label">Player</p><div class="player-market-rows"></div></details>' +
+    '<h2 id="' + section.id + '-title"><button type="button" class="player-zone-starters-toggle" aria-expanded="true" aria-controls="' +
+      section.id + '-markets ' + section.id + '-starters">' + club + ' Starting 11' +
+      '<span class="substitute-toggle-icon" aria-hidden="true"></span></button></h2>' +
+    '<div class="player-market-slider player-zone-markets" id="' + section.id +
+      '-markets" role="group" aria-label="' + club + ' player markets"></div>' +
+    '<div id="' + section.id + '-starters"><p class="starter-label">Player</p><div class="player-market-rows"></div></div>' +
     '<details class="player-markets" open><summary><h2>Substitutes</h2></summary>' +
       '<div class="player-market-rows" id="' + section.id + '-substitutes"></div>' +
       '<button type="button" class="substitute-show-more" aria-controls="' + section.id +
       '-substitutes" aria-expanded="false">Show More</button></details>';
   playerZone.append(section);
 
+  const marketSlider = find('.player-zone-markets', section);
+  const starters = document.getElementById(section.id + '-starters');
+  const startersToggle = find('.player-zone-starters-toggle', section);
+  startersToggle.addEventListener('click', () => {
+    const expand = startersToggle.getAttribute('aria-expanded') === 'false';
+    startersToggle.setAttribute('aria-expanded', String(expand));
+    marketSlider.hidden = !expand;
+    starters.hidden = !expand;
+  });
   const [starterRows, substituteRows] = all('.player-market-rows', section);
   const showMore = find('.substitute-show-more', section);
   showMore.hidden = substitutes.length <= 3;
@@ -755,7 +769,7 @@ for (const [team, {club, players, substitutes}] of Object.entries(lineupTeams)) 
         stat, section.id + '-substitute-form-' + row, false)).join('');
     updateSubstituteVisibility();
   };
-  bindPlayerMarketSlider(find('.player-market-slider', section), renderRows);
+  bindPlayerMarketSlider(marketSlider, renderRows);
   renderRows(0);
 }
 
