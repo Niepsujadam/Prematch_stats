@@ -94,7 +94,8 @@
 .modal-scroll:has(#h2h:not([hidden]),#player-zone:not([hidden])){scroll-padding-top:calc(var(--stats-tabs-height) + var(--h2h-nav-height))}
 .player-zone-teams{position:sticky;top:var(--stats-tabs-height);height:var(--h2h-nav-height);z-index:2}
 .player-zone-markets{position:sticky;top:calc(var(--stats-tabs-height) + var(--h2h-nav-height));z-index:1;background:white}
-#player-zone .player-markets summary{background:white;border-bottom:1px solid var(--border)}
+.player-zone-group-toggle{display:flex;width:100%;min-height:41px;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid var(--border);background:white;text-align:left}
+.player-zone-group-toggle[aria-expanded=true] .substitute-toggle-icon::after{display:none}
 #player-zone .player-market-rows{padding-inline:6px}
 .h2h-meetings-details > summary{height:auto;min-height:45px;padding:10px 12px;background:white;border-bottom:1px solid var(--border)}
 .h2h-win-breakdown{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:start;padding:16px 0 12px;border-bottom:1px solid var(--border);text-align:center}
@@ -638,15 +639,25 @@ find('.league-table tbody').innerHTML = leagueTeams.map((team, index) => {
     ['11','11','11','11','29/17','+16','23'].map(value => '<td>' + value + '</td>').join('') + '</tr>';
 }).join('');
 
+const pitchRows = {
+  top:14, upperMidfield:68, upperDefence:122, centre:174,
+  lowerDefence:228, lowerMidfield:282, bottom:336
+};
 const homePlayers = [
-  [19,174,'32','Lamb','GK'],[271,174,'9','Robert Lewandowski','ST'],[82,336,'4','West','RB'],[82,229.5,'18','Keynote','CB'],
-  [82,122,'3','Smith','CB'],[82,15,'06','Kinsey','LB'],[145,282.5,'34','Partey','DM'],[145,68.5,'5','Marten','DM'],
-  [271,336,'8','West','RW'],[208,174,'7','Keynote','AM'],[271,14,'35','Smith','LW']
+  [19,pitchRows.centre,'32','Lamb','GK'],[271,pitchRows.centre,'9','Robert Lewandowski','ST'],
+  [78,pitchRows.bottom,'4','West','RB'],[78,pitchRows.lowerDefence,'18','Keynote','CB'],
+  [78,pitchRows.upperDefence,'3','Smith','CB'],[78,pitchRows.top,'06','Kinsey','LB'],
+  [145,pitchRows.lowerMidfield,'34','Partey','DM'],[145,pitchRows.upperMidfield,'5','Marten','DM'],
+  [271,pitchRows.bottom,'8','West','RW'],[208,pitchRows.centre,'7','Keynote','AM'],
+  [271,pitchRows.top,'35','Smith','LW']
 ];
 const awayPlayers = [
-  [434,177,'32','M. Lamb','AM'],[479,225,'31','A. Heard','CB'],[344,339,'8','K. West','LW'],[344,176,'35','A. Smith','ST'],
-  [344,15,'7','M. Keynote','RW'],[389,283,'5','G. Marten','DM'],[389,63,'34','D. Partey','DM'],[479,339,'14','K. West','LB'],
-  [523,169,'27','A. Smith','GK'],[479,116,'6','M. Keynote','CB'],[479,15,'3','K. Kinsey','RB']
+  [434,pitchRows.centre,'32','M. Lamb','AM'],[464,pitchRows.lowerDefence,'31','A. Heard','CB'],
+  [344,pitchRows.bottom,'8','K. West','LW'],[344,pitchRows.centre,'35','A. Smith','ST'],
+  [344,pitchRows.top,'7','M. Keynote','RW'],[389,pitchRows.lowerMidfield,'5','G. Marten','DM'],
+  [389,pitchRows.upperMidfield,'34','D. Partey','DM'],[464,pitchRows.bottom,'14','K. West','LB'],
+  [523,pitchRows.centre,'27','A. Smith','GK'],[464,pitchRows.upperDefence,'6','M. Keynote','CB'],
+  [464,pitchRows.top,'3','K. Kinsey','RB']
 ];
 const pitch = find('.pitch-window');
 const lineupTeams = {
@@ -679,7 +690,7 @@ substituteColumns.innerHTML = Object.entries(lineupTeams).map(([team, {club, sub
   ).join('') + '</ul></div>'
 ).join('');
 const extraSubstitutes = all('[data-extra-substitute]', substituteColumns);
-const showMoreSubstitutes = find('.substitute-show-more');
+const showMoreSubstitutes = find('#lineups .substitute-show-more');
 showMoreSubstitutes.hidden = extraSubstitutes.length === 0;
 showMoreSubstitutes.addEventListener('click', () => {
   const expand = showMoreSubstitutes.getAttribute('aria-expanded') === 'false';
@@ -791,15 +802,25 @@ for (const [team, {club, players, substitutes}] of Object.entries(lineupTeams)) 
   const roster = players.map(([, , number, name, role]) => ({name, number, role, id:team + '-' + number}))
     .concat(substitutes.map(([name, role], index) => ({name, role, id:team + '-sub-' + index})));
   for (const {label, roles, options} of positionMarkets) {
-    const group = document.createElement('details');
     const groupId = section.id + '-' + label.toLowerCase();
-    group.className = 'player-markets';
-    group.open = true;
-    group.innerHTML = '<summary><h2>' + club + ' - ' + label + '</h2></summary>' +
-      '<div class="player-market-slider player-zone-markets" role="group" aria-label="' + club + ' ' + label + ' markets"></div>' +
-      '<p class="starter-label">Player</p><div class="player-market-rows"></div>';
-    section.append(group);
-    const rows = find('.player-market-rows', group);
+    // Keep each strip a direct child of the team so it can stick past its position group.
+    section.insertAdjacentHTML('beforeend',
+      '<h2><button type="button" class="player-zone-group-toggle" id="' + groupId +
+        '" aria-expanded="true" aria-controls="' + groupId + '-markets ' + groupId + '-players">' +
+        club + ' - ' + label + '<span class="substitute-toggle-icon" aria-hidden="true"></span></button></h2>' +
+      '<div class="player-market-slider player-zone-markets" id="' + groupId +
+        '-markets" role="group" aria-label="' + club + ' ' + label + ' markets"></div>' +
+      '<div id="' + groupId + '-players"><p class="starter-label">Player</p><div class="player-market-rows"></div></div>');
+    const toggle = document.getElementById(groupId);
+    const slider = document.getElementById(groupId + '-markets');
+    const rosterPanel = document.getElementById(groupId + '-players');
+    const rows = find('.player-market-rows', rosterPanel);
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      slider.hidden = expanded;
+      rosterPanel.hidden = expanded;
+    });
     const groupPlayers = roster.filter(player => roles.includes(player.role));
     const renderRows = index => {
       const {offer, stat} = options[index];
@@ -807,7 +828,7 @@ for (const [team, {club, players, substitutes}] of Object.entries(lineupTeams)) 
         playerMarketRow([name, offer('At Least 1'), id, number, role, team],
           stat, groupId + '-form-' + row, false)).join('');
     };
-    bindPlayerMarketSlider(find('.player-market-slider', group), renderRows, options);
+    bindPlayerMarketSlider(slider, renderRows, options);
     renderRows(0);
   }
 }
