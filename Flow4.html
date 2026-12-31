@@ -56,7 +56,7 @@
 .win-bar > :first-child,.probability-bar > :first-child,.stat-bars > :first-child i:not(.less){background:var(--newcastle-kit)}
 .win-bar > :last-child,.probability-bar > :last-child,.stat-bars > :last-child i:not(.less){background:var(--ipswich-kit)}
 .pitch-window{filter:drop-shadow(0 3px 8px #0b183b33);overflow-x:auto;scrollbar-width:none;touch-action:pan-x pan-y;scroll-snap-type:x mandatory;cursor:grab}.pitch-window.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}.pitch-track{position:relative;width:max-content;padding-inline:6px}.pitch{width:600px;aspect-ratio:3 / 2;position:relative;border-radius:8px;background:var(--ink);overflow:hidden}.snap-end{position:absolute;right:0;width:1px;height:1px;scroll-snap-align:end}.snap-start{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
-.player{position:absolute;width:58px;display:grid;justify-items:center;gap:5px;color:white}.pitch-window.dragging .player{cursor:grabbing}.player em{display:grid;place-items:center;border-radius:50%;height:24px;width:24px;background:var(--newcastle-kit);border:1px solid white;font-style:normal;font-size:12px;font-weight:600}.player.away em{background:var(--ipswich-kit);border-color:#75a6fc}.player span{width:58px;height:18px;border-radius:5px;background:var(--blue);display:grid;place-items:center;font-size:12px;white-space:nowrap;overflow:hidden}.pitch-note{height:26px;display:flex;justify-content:center;align-items:center;background:#f8f9fa}.pitch-note button{width:20px;height:100%;display:grid;place-items:center}.pitch-note button::after{content:"";height:2px;width:16px;border-radius:2px;background:#a8b5c9}.pitch-note button[aria-pressed=true]::after{background:var(--blue)}.player-markets summary{height:41px;padding:0 12px;background:var(--soft)}.player-market-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:57px;padding:6px 12px 7px}.player-market-row p{line-height:17px}.player-market-row small{color:var(--muted)}.player-market-row strong{display:grid;place-items:center;min-width:60px;height:44px;background:var(--grey);border-radius:4px}
+.player{position:absolute;width:58px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:5px;color:white}.pitch-window.dragging .player{cursor:grabbing}.player em{display:grid;place-items:center;border-radius:50%;height:24px;width:24px;background:var(--newcastle-kit);border:1px solid white;font-style:normal;font-size:12px;font-weight:600}.player.away em{background:var(--ipswich-kit);border-color:#75a6fc}.player span{width:max-content;min-width:58px;max-width:68px;padding:2px 3px;border-radius:5px;background:var(--blue);font-size:11px;line-height:14px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pitch-note{height:26px;display:flex;justify-content:center;align-items:center;background:#f8f9fa}.pitch-note button{width:20px;height:100%;display:grid;place-items:center}.pitch-note button::after{content:"";height:2px;width:16px;border-radius:2px;background:#a8b5c9}.pitch-note button[aria-pressed=true]::after{background:var(--blue)}.player-markets summary{height:41px;padding:0 12px;background:var(--soft)}.player-market-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:57px;padding:6px 12px 7px}.player-market-row p{line-height:17px}.player-market-row small{color:var(--muted)}.player-market-row strong{display:grid;place-items:center;min-width:60px;height:44px;background:var(--grey);border-radius:4px}
 .player-market-slider{display:flex;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;padding:6px;border-bottom:1px solid var(--border);scrollbar-width:none;cursor:grab;user-select:none}
 .player-market-slider::-webkit-scrollbar{display:none}
 .player-market-slider button{flex:none;min-height:32px;padding:0 11px;border:1px solid transparent;border-radius:6px;color:#57749e;white-space:nowrap}
@@ -166,6 +166,7 @@
 #starting-eleven summary{background:white}
 .player-market-name{display:flex;align-items:flex-start;gap:6px}
 .player-market-name+.player-form{margin-top:8px}
+#player-zone .player-name,#starting-eleven .player-name,.league-table .featured .table-team-name{font-weight:600}
 .player-lineup-badge{flex:none;display:inline-flex;min-height:18px;font-size:10px;font-weight:590;line-height:1;border-radius:4px;overflow:hidden}
 .player-shirt-number,.player-lineup-position{display:grid;place-items:center;padding:0 5px}
 .player-shirt-number{min-width:16px;background:var(--newcastle-kit);color:white}
@@ -647,29 +648,30 @@ for (const [side, team] of [['home', 'Newcastle'], ['away', 'Ipswich']]) {
 find('.league-table tbody').innerHTML = leagueTeams.map((team, index) => {
   const featured = team === 'Newcastle' || team === 'Ipswich';
   return '<tr' + (featured ? ' class="featured"' : '') + '><td><div class="table-team">' +
-    '<span class="rank">' + (index + 1) + '</span><span>' + team + '</span></div></td>' +
+    '<span class="rank">' + (index + 1) + '</span><span class="table-team-name">' + team + '</span></div></td>' +
     ['11','11','11','11','29/17','+16','23'].map(value => '<td>' + value + '</td>').join('') + '</tr>';
 }).join('');
 
 const pitchRows = {
-  top:14, upperMidfield:68, upperDefence:122, centre:174,
-  lowerDefence:228, lowerMidfield:282, bottom:336
+  top:22, upperMidfield:68, upperDefence:122, centre:174,
+  lowerDefence:228, lowerMidfield:282, bottom:328
 };
+const awayColumn = homeColumn => 600 - 58 - homeColumn;
 const homePlayers = [
-  [19,pitchRows.centre,'32','Lamb','GK'],[271,pitchRows.centre,'9','Robert Lewandowski','ST'],
+  [19,pitchRows.centre,'32','Lamb','GK'],[232,pitchRows.centre,'9','Robert Lewandowski','ST'],
   [78,pitchRows.bottom,'4','West','RB'],[78,pitchRows.lowerDefence,'18','Keynote','CB'],
   [78,pitchRows.upperDefence,'3','Smith','CB'],[78,pitchRows.top,'06','Kinsey','LB'],
   [145,pitchRows.lowerMidfield,'34','Partey','DM'],[145,pitchRows.upperMidfield,'5','Marten','DM'],
-  [271,pitchRows.bottom,'8','West','RW'],[208,pitchRows.centre,'7','Keynote','AM'],
-  [271,pitchRows.top,'35','Smith','LW']
+  [232,pitchRows.bottom,'8','West','RW'],[163,pitchRows.centre,'7','Keynote','AM'],
+  [232,pitchRows.top,'35','Smith','LW']
 ];
 const awayPlayers = [
-  [434,pitchRows.centre,'32','M. Lamb','AM'],[464,pitchRows.lowerDefence,'31','A. Heard','CB'],
-  [344,pitchRows.bottom,'8','K. West','LW'],[344,pitchRows.centre,'35','A. Smith','ST'],
-  [344,pitchRows.top,'7','M. Keynote','RW'],[389,pitchRows.lowerMidfield,'5','G. Marten','DM'],
-  [389,pitchRows.upperMidfield,'34','D. Partey','DM'],[464,pitchRows.bottom,'14','K. West','LB'],
-  [523,pitchRows.centre,'27','A. Smith','GK'],[464,pitchRows.upperDefence,'6','M. Keynote','CB'],
-  [464,pitchRows.top,'3','K. Kinsey','RB']
+  [awayColumn(163),pitchRows.centre,'32','M. Lamb','AM'],[awayColumn(78),pitchRows.lowerDefence,'31','A. Heard','CB'],
+  [awayColumn(232),pitchRows.bottom,'8','K. West','LW'],[awayColumn(232),pitchRows.centre,'35','A. Smith','ST'],
+  [awayColumn(232),pitchRows.top,'7','M. Keynote','RW'],[awayColumn(145),pitchRows.lowerMidfield,'5','G. Marten','DM'],
+  [awayColumn(145),pitchRows.upperMidfield,'34','D. Partey','DM'],[awayColumn(78),pitchRows.bottom,'14','K. West','LB'],
+  [awayColumn(19),pitchRows.centre,'27','A. Smith','GK'],[awayColumn(78),pitchRows.upperDefence,'6','M. Keynote','CB'],
+  [awayColumn(78),pitchRows.top,'3','K. Kinsey','RB']
 ];
 const pitch = find('.pitch-window');
 const lineupTeams = {
@@ -713,11 +715,11 @@ showMoreSubstitutes.addEventListener('click', () => {
 for (const [team, {club, players}] of Object.entries(lineupTeams)) {
   for (const [x, y, number, name] of players) {
     const id = team + '-' + number;
-    const label = name === 'Robert Lewandowski' ? 'Lewan...' : name;
+    const surname = name.trim().split(/\s+/).at(-1);
     find('.pitch', pitch).insertAdjacentHTML('beforeend',
       '<button type="button" class="player ' + team + '" data-player="' + id + '" aria-label="' +
       name + ', ' + club + ', number ' + number + '" style="left:' + x + 'px;top:' + y + 'px"><em>' +
-      number + '</em><span>' + (label.length > 8 ? label.slice(0, 5) + '...' : label) + '</span></button>');
+      number + '</em><span>' + surname + '</span></button>');
   }
 }
 const shotOffer = line => line + (line.endsWith('1') ? ' Shot' : ' Shots');
@@ -740,7 +742,7 @@ const playerMarketRow = ([name, offer, id, number, position, team], stat, toolti
   '<span class="player-lineup-badge ' + team + '">' +
   (number ? '<span class="player-shirt-number"><span class="visually-hidden">Shirt number </span>' + number + '</span>' : '') +
   '<abbr class="player-lineup-position" title="' + positionNames[position] + '">' + position + '</abbr></span>' +
-  '<span>' + name + ' ' + offer + '</span></p>' +
+  '<span><span class="player-name">' + name + '</span> ' + offer + '</span></p>' +
   playerFormChip(stat, tooltipId) +
   '</div><strong>100/1</strong></div>';
 const startingEleven = find('#starting-eleven');
