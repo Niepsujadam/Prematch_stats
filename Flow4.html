@@ -4,11 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#060a2a">
+<link rel="manifest" href="flow4.webmanifest">
 <title>Flow 4 | PreMatch</title>
 <style>
 :root{color-scheme:light;--page-navy:#060a2a;--navy:#081433;--white:#fff;--ink:#183060;--muted:#526488;--on-navy:#99accc;--blue:#124189;--newcastle-kit:linear-gradient(#464646,#000);--ipswich-kit:linear-gradient(#174195,#102d69);--action:#0b52b1;--soft:#f8f9fa;--grey:#f3f3f3;--border:#e4e4e4;--gold:#fce1a4;--line:#2e4068;font-family:"SF Pro Text","SF Pro",-apple-system,BlinkMacSystemFont,Arial,sans-serif;font-size:12px;color:var(--ink);background:#edf0f4}
 *{box-sizing:border-box}body{margin:0}button{border:0;color:inherit;background:none;font:inherit;padding:0}button:not(:disabled){cursor:pointer}button:focus-visible,[tabindex]:focus-visible{outline:2px solid #1890ff;outline-offset:-2px}button[hidden],[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1{font-size:18px;line-height:22px;font-weight:600;letter-spacing:.16px}h2{font-size:16px;line-height:20px;font-weight:600;letter-spacing:.15px}small{font-size:10px}
 .prototype{width:min(100%,375px);height:min(100dvh,825px);position:relative;margin:0 auto;background:var(--soft);overflow:hidden;isolation:isolate}
+@media (display-mode:standalone) and (max-width:480px){
+  body{background:var(--page-navy)}
+  .prototype{width:100%;height:100dvh}
+}
 .page{height:100%;display:flex;flex-direction:column}.masthead,.page-nav,.event{color:white;background:var(--page-navy)}
 .masthead{height:52px;flex:none;display:flex;align-items:center;gap:4px;padding-right:16px}.top-menu{width:48px;display:grid;place-items:center}.wordmark{width:97px;height:20px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:bold;white-space:nowrap}.wordmark i{font-family:Georgia,serif;color:var(--gold)}.utility{margin-left:auto;display:flex;align-items:center;gap:4px}.deposit,.balance{height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:4px;padding:0 12px;white-space:nowrap}.deposit{background:var(--gold);color:var(--ink)}.balance{border:1px solid var(--gold);gap:5px}.search{margin-left:4px}.icon{display:inline-grid;place-items:center;vertical-align:middle;line-height:1}.icon img,.wordmark img{display:block;max-width:100%;max-height:100%}
 .page-scroll,.modal-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}.page-scroll::-webkit-scrollbar,.modal-scroll::-webkit-scrollbar,.categories::-webkit-scrollbar,.pitch-window::-webkit-scrollbar,.stats-tabs::-webkit-scrollbar{display:none}
